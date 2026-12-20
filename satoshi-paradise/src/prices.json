@@ -1,0 +1,11 @@
+{
+  "status": "placeholder",
+  "source": "[TBC: Satoshi Paradise price list from the developer]",
+  "currency": "USD",
+  "columns": [
+    { "id": "type1", "label": "[TBC: first residence type]" },
+    { "id": "type2", "label": "[TBC: second residence type]" }
+  ],
+  "rowHeader": "[TBC: floor, view or plot]",
+  "rows": []
+}

@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "title": "Satoshi Paradise | New residences on Koh Rong island, Cambodia",
+    "description": "Satoshi Paradise is a new residential project on Koh Rong island, Cambodia, 30 to 45 minutes by ferry from Sihanoukville. Get the price list and floor plans.",
+    "ogTitle": "Satoshi Paradise on Koh Rong island",
+    "ogDescription": "New residences on Koh Rong, an island in the Gulf of Thailand with 43 km of beaches. Get the price list.",
+    "lang": "en",
+    "ogImage": "/img/og.jpg"
+  },
+  "hero": {
+    "eyebrow": "Koh Rong island, Cambodia",
+    "title": "Satoshi Paradise, new residences on Koh Rong island",
+    "lead": "Koh Rong is an island in the Gulf of Thailand, about 25 km off the Cambodian coast and 30 to 45 minutes by ferry from Sihanoukville.",
+    "ctaPrimary": "Get the price list",
+    "ctaSecondary": "Chat on WhatsApp",
+    "note": "[TBC: starting price and currency]",
+    "sceneNote": "Illustrative 3D scene of a tropical island, not the project site."
+  },
+  "facts": [
+    {
+      "value": "25 km",
+      "label": "from Sihanoukville"
+    },
+    {
+      "value": "30 to 45 min",
+      "label": "by fast ferry"
+    },
+    {
+      "value": "43 km",
+      "label": "of beaches on the island"
+    },
+    {
+      "value": "[TBC: number]",
+      "label": "[TBC: units, for example apartments or villas]"
+    }
+  ],
+  "project": {
+    "eyebrow": "The project",
+    "title": "Satoshi Paradise",
+    "body": [
+      "Satoshi Paradise is a new residential project on Koh Rong, an island in the Gulf of Thailand.",
+      "[TBC: project type, for example condominium or villas, and number of units]",
+      "[TBC: developer name, completion date and current construction stage]"
+    ],
+    "points": [
+      "[TBC: layouts and sizes]",
+      "[TBC: views]",
+      "[TBC: building amenities]"
+    ]
+  },
+  "residences": {
+    "eyebrow": "Residences",
+    "title": "[TBC: residences heading]",
+    "intro": "[TBC: residence types, sizes and views]",
+    "types": [
+      {
+        "id": "deluxe",
+        "name": "[TBC: first residence type]",
+        "area": "[TBC: size in m²]",
+        "body": "[TBC: who it suits]",
+        "features": [
+          "[TBC: bedrooms and bathrooms]",
+          "[TBC: view]",
+          "[TBC: balcony and finish level]"
+        ]
+      },
+      {
+        "id": "suite",
+        "name": "[TBC: second residence type]",
+        "area": "[TBC: size in m²]",
+        "body": "[TBC: who it suits]",
+        "features": [
+          "[TBC: bedrooms and bathrooms]",
+          "[TBC: view]",
+          "[TBC: balcony and finish level]"
+        ]
+      }
+    ],
+    "planNote": "[TBC: floor plan]"
+  },
+  "pricing": {
+    "eyebrow": "Prices",
+    "title": "[TBC: starting price]",
+    "intro": "The full price list shows every residence with its size, view and price.",
+    "notes": [
+      "[TBC: how price depends on floor, view or plot]",
+      "[TBC: deposit and payment plan]",
+      "Prices may change until a sale contract is signed."
+    ],
+    "cta": "Ask for the price list",
+    "tableLabel": "Price list"
+  },
+  "location": {
+    "eyebrow": "Location",
+    "title": "Koh Rong, Gulf of Thailand",
+    "body": [
+      "Koh Rong is a 78 km² island about 25 km from Sihanoukville. Its 61 km coastline includes 43 km of beaches.",
+      "The island has been part of Koh Rong city since 2019. Koh Rong Marine National Park, Cambodia's first marine park, was created in 2018.",
+      "[TBC: where the project stands on the island and the nearest beach]"
+    ],
+    "distances": [
+      {
+        "place": "Sihanoukville port",
+        "time": "30 to 45 min by fast ferry"
+      },
+      {
+        "place": "Sihanoukville International Airport",
+        "time": "[TBC: travel time to the port]"
+      },
+      {
+        "place": "Phnom Penh, Techo International Airport",
+        "time": "[TBC: travel time to Sihanoukville]"
+      },
+      {
+        "place": "[TBC: nearest beach]",
+        "time": "[TBC: walking time]"
+      }
+    ]
+  },
+  "ownership": {
+    "eyebrow": "Ownership",
+    "title": "How foreign buyers can own property in Cambodia",
+    "body": [
+      "Foreigners can own an apartment under strata title. The apartment must be above the ground floor, and foreigners together can hold up to 70% of the private floor area of a building. Strata title does not include the land.",
+      "Foreigners cannot own land directly. For villas and land, a registered long-term lease of 15 to 50 years, which can be renewed, is one legal route.",
+      "[TBC: which form of ownership applies to Satoshi Paradise]",
+      "This is general information, not legal advice. We recommend you use your own lawyer."
+    ],
+    "steps": [
+      {
+        "title": "Choose",
+        "body": "Pick a residence from the price list."
+      },
+      {
+        "title": "Reserve",
+        "body": "[TBC: reservation deposit and how long the residence is held]"
+      },
+      {
+        "title": "Sign",
+        "body": "[TBC: sale contract and payment plan]"
+      },
+      {
+        "title": "Receive your title",
+        "body": "[TBC: handover date and when the title or lease is registered]"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "What buyers ask us",
+    "items": [
+      {
+        "q": "Can foreigners buy property in Cambodia?",
+        "a": "Yes, with limits. Foreigners can own an apartment above the ground floor under strata title, up to 70% of the private floor area of a building. Land and villas can be held through a registered long-term lease. Ask your lawyer to confirm the details for your case."
+      },
+      {
+        "q": "How do I get to Koh Rong?",
+        "a": "Fly to Phnom Penh or Sihanoukville, then take a fast ferry from Sihanoukville. The crossing takes about 30 to 45 minutes and boats run every day."
+      },
+      {
+        "q": "Can I pay in Bitcoin or other crypto?",
+        "a": "Payments are in US dollars by bank transfer. Ask us about other options and we will tell you what is possible under Cambodian rules."
+      },
+      {
+        "q": "Who is the developer?",
+        "a": "[TBC: developer name, licence and track record]"
+      },
+      {
+        "q": "When will the project be finished?",
+        "a": "[TBC: completion date]"
+      },
+      {
+        "q": "Can I rent out my residence?",
+        "a": "[TBC: rental programme and management company]"
+      },
+      {
+        "q": "What will it cost to keep the residence?",
+        "a": "[TBC: monthly management fee and utilities]"
+      },
+      {
+        "q": "How do I get the price list?",
+        "a": "Send the form below and we will email you the price list."
+      }
+    ]
+  },
+  "lead": {
+    "eyebrow": "Price list",
+    "title": "Get the full price list",
+    "intro": "Leave your details and we will email you the price list and floor plans.",
+    "interests": [
+      "[TBC: first residence type]",
+      "[TBC: second residence type]",
+      "Not sure yet"
+    ],
+    "submit": "Send me the price list",
+    "consent": "I agree to be contacted about Satoshi Paradise by email, phone or WhatsApp, as described in the privacy policy.",
+    "success": "Thank you. We have your request and will email you the price list.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone or WhatsApp",
+      "country": "Country",
+      "interest": "I am interested in",
+      "message": "Message (optional)"
+    },
+    "privacyLabel": "privacy policy",
+    "sending": "Sending…",
+    "error": "Something went wrong. Please try again, or contact us directly.",
+    "notConnected": "This form is not connected to a mailbox yet, so nothing was sent. [TBC: where form leads should go]"
+  },
+  "footer": {
+    "disclaimer": "Images are for illustration only. Prices, sizes and availability may change and are not an offer. A purchase is binding only once a sale contract is signed.",
+    "legal": "[TBC: developer legal name, registration number and licence]",
+    "contact": {
+      "email": "[TBC: email]",
+      "phone": "[TBC: phone]",
+      "whatsapp": "[TBC: WhatsApp number]",
+      "address": "[TBC: sales office address]"
+    }
+  },
+  "brand": {
+    "name": "Satoshi Paradise",
+    "tagline": "Koh Rong · Cambodia"
+  },
+  "nav": [
+    {
+      "label": "Project",
+      "href": "#project"
+    },
+    {
+      "label": "Residences",
+      "href": "#residences"
+    },
+    {
+      "label": "Prices",
+      "href": "#prices"
+    },
+    {
+      "label": "Location",
+      "href": "#location"
+    },
+    {
+      "label": "Ownership",
+      "href": "#ownership"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "navCta": "Get the price list"
+}

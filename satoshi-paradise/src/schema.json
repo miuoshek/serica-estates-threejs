@@ -1,0 +1,56 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateListing",
+      "@id": "#listing",
+      "name": "Satoshi Paradise, new residences on Koh Rong island",
+      "description": "Satoshi Paradise is a new residential project on Koh Rong island, Cambodia, 30 to 45 minutes by ferry from Sihanoukville.",
+      "inLanguage": "en",
+      "about": {
+        "@id": "#project"
+      }
+    },
+    {
+      "@type": "Residence",
+      "@id": "#project",
+      "name": "Satoshi Paradise",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Koh Rong",
+        "addressRegion": "Preah Sihanouk",
+        "addressCountry": "KH"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can foreigners buy property in Cambodia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with limits. Foreigners can own an apartment above the ground floor under strata title, up to 70% of the private floor area of a building. Land and villas can be held through a registered long-term lease. Ask your lawyer to confirm the details for your case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get to Koh Rong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fly to Phnom Penh or Sihanoukville, then take a fast ferry from Sihanoukville. The crossing takes about 30 to 45 minutes and boats run every day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pay in Bitcoin or other crypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Payments are in US dollars by bank transfer. Ask us about other options and we will tell you what is possible under Cambodian rules."
+          }
+        }
+      ]
+    }
+  ]
+}

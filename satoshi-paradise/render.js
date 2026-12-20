@@ -1,0 +1,310 @@
+// Renders satoshi-paradise/index.html at build and dev time from content.json and prices.json,
+// so every word and price is in the HTML that search engines and no-JS visitors get.
+// Edit copy in src/content.json and prices in src/prices.json, never here.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const load = (name) => JSON.parse(readFileSync(join(here, 'src', name), 'utf8'));
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Escapes text and turns every "[TBC: ...]" into a visible placeholder chip.
+const t = (s) => esc(s).replace(/\[TBC[^\]]*\]/g, (m) => `<mark class="tbc" title="Placeholder: confirm before launch">${m}</mark>`);
+const attr = (s) => esc(String(s).replace(/\s*\[TBC[^\]]*\]/g, ''));
+
+// wa.me link once a real number is in content.json, otherwise the contact form.
+function whatsapp(c) {
+  const n = String(c.footer.contact.whatsapp || '');
+  const digits = n.includes('[TBC') ? '' : n.replace(/\D/g, '');
+  return digits ? `https://wa.me/${digits}` : '#contact';
+}
+
+function head(c) {
+  const m = c.meta;
+  return `
+    <title>${attr(m.title)}</title>
+    <meta name="description" content="${attr(m.description)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="${attr(m.ogTitle)}" />
+    <meta property="og:description" content="${attr(m.ogDescription)}" />
+    <meta property="og:image" content="${attr(m.ogImage)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">${JSON.stringify(load('schema.json')).replace(/</g, '\\u003c')}</script>`;
+}
+
+// Small Markdown subset (headings, paragraphs, "-" lists, links) for src/privacy.md.
+function markdown(md) {
+  const inline = (s) => t(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+  const out = [];
+  let list = false;
+  for (const block of md.split(/\n{2,}/)) {
+    const lines = block.trim().split('\n');
+    if (!lines[0]) continue;
+    if (lines.every((l) => l.startsWith('- '))) {
+      out.push(`<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`);
+    } else if (/^#{1,3} /.test(lines[0])) {
+      const level = lines[0].match(/^#+/)[0].length;
+      out.push(`<h${level}>${inline(lines[0].replace(/^#+ /, ''))}</h${level}>`);
+      if (lines.length > 1) out.push(`<p>${inline(lines.slice(1).join(' '))}</p>`);
+    } else {
+      out.push(`<p>${inline(lines.join(' '))}</p>`);
+    }
+  }
+  return out.join('\n');
+}
+
+export function renderPrivacy() {
+  const c = load('content.json');
+  const md = readFileSync(join(here, 'src', 'privacy.md'), 'utf8');
+  return {
+    lang: c.meta.lang,
+    head: `<title>Privacy policy | ${attr(c.brand.name)}</title>\n    <meta name="robots" content="noindex" />`,
+    body: `<header class="sp-header is-solid"><div class="sp-wrap sp-header__in"><a class="sp-brand" href="/"><span class="sp-brand__name">${t(c.brand.name)}</span><span class="sp-brand__tag">${t(c.brand.tagline)}</span></a></div></header>
+  <main class="sp-legal sp-wrap">${markdown(md)}</main>`,
+  };
+}
+
+function header(c) {
+  return `
+  <header class="sp-header" data-header>
+    <div class="sp-wrap sp-header__in">
+      <a class="sp-brand" href="#top" aria-label="${attr(c.brand.name)}, back to top">
+        <span class="sp-brand__name">${t(c.brand.name)}</span>
+        <span class="sp-brand__tag">${t(c.brand.tagline)}</span>
+      </a>
+      <nav class="sp-nav" id="sp-nav" aria-label="Sections">
+        ${c.nav.map((n) => `<a href="${attr(n.href)}">${t(n.label)}</a>`).join('')}
+      </nav>
+      <a class="sp-btn sp-btn--small" href="#contact">${t(c.navCta)}</a>
+      <button class="sp-menu" type="button" aria-expanded="false" aria-controls="sp-nav"><span class="sr-only">Menu</span><i></i><i></i></button>
+    </div>
+  </header>`;
+}
+
+function hero(c) {
+  const h = c.hero;
+  return `
+  <section class="sp-hero" id="top">
+    <div class="sp-hero__bg" aria-hidden="true"><canvas class="sp-hero__canvas" data-island></canvas></div>
+    <div class="sp-wrap sp-hero__in">
+      <p class="sp-eyebrow">${t(h.eyebrow)}</p>
+      <h1 class="sp-hero__title">${t(h.title)}</h1>
+      <p class="sp-hero__lead">${t(h.lead)}</p>
+      <div class="sp-ctas">
+        <a class="sp-btn" href="#contact">${t(h.ctaPrimary)}</a>
+        <a class="sp-btn sp-btn--ghost" href="${whatsapp(c)}"${whatsapp(c).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t(h.ctaSecondary)}</a>
+      </div>
+      <p class="sp-hero__note">${t(h.note)}</p>
+      <p class="sp-hero__scene">${t(h.sceneNote)}</p>
+    </div>
+  </section>
+  <section class="sp-facts" aria-label="Key figures">
+    <dl class="sp-wrap sp-facts__in">
+      ${c.facts.map((f) => `<div><dt>${t(f.value)}</dt><dd>${t(f.label)}</dd></div>`).join('')}
+    </dl>
+  </section>`;
+}
+
+function project(c) {
+  const p = c.project;
+  return `
+  <section class="sp-sec sp-project" id="project">
+    <div class="sp-wrap sp-split">
+      <div>
+        <p class="sp-eyebrow">${t(p.eyebrow)}</p>
+        <h2 class="sp-h2">${t(p.title)}</h2>
+      </div>
+      <div>
+        ${p.body.map((b) => `<p class="sp-body">${t(b)}</p>`).join('')}
+        <ul class="sp-points">${p.points.map((x) => `<li>${t(x)}</li>`).join('')}</ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+function residences(c) {
+  const r = c.residences;
+  return `
+  <section class="sp-sec sp-res" id="residences">
+    <div class="sp-wrap">
+      <p class="sp-eyebrow">${t(r.eyebrow)}</p>
+      <h2 class="sp-h2">${t(r.title)}</h2>
+      <p class="sp-body sp-body--intro">${t(r.intro)}</p>
+      <div class="sp-types">
+        ${r.types.map((ty) => `
+        <article class="sp-type">
+          <div class="sp-type__plan"><span>${t(r.planNote)}</span></div>
+          <div class="sp-type__txt">
+            <h3>${t(ty.name)}</h3>
+            <p class="sp-type__area">${t(ty.area)}</p>
+            <p>${t(ty.body)}</p>
+            <ul>${ty.features.map((f) => `<li>${t(f)}</li>`).join('')}</ul>
+          </div>
+        </article>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function pricing(c, prices) {
+  const p = c.pricing;
+  const cols = prices.columns;
+  const rows = prices.rows.length ? prices.rows : [1, 2, 3].map(() => ({ label: '[TBC]', values: {} }));
+  const cell = (v) => (typeof v === 'number' ? `${esc(prices.currency)} ${Math.round(v).toLocaleString('en-US')}` : t(v ?? '[TBC]'));
+  return `
+  <section class="sp-sec sp-prices" id="prices">
+    <div class="sp-wrap">
+      <p class="sp-eyebrow">${t(p.eyebrow)}</p>
+      <h2 class="sp-h2">${t(p.title)}</h2>
+      <p class="sp-body sp-body--intro">${t(p.intro)}</p>
+      <div class="sp-table${prices.rows.length ? '' : ' is-placeholder'}" tabindex="0" role="region" aria-label="${attr(p.tableLabel)}">
+        <table>
+          <thead><tr><th scope="col">${t(prices.rowHeader)}</th>${cols.map((col) => `<th scope="col">${t(col.label)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map((r) => `<tr><th scope="row">${t(r.label)}</th>${cols.map((col) => `<td>${cell(r.values[col.id])}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <p class="sp-table__source">${t(prices.source)}</p>
+      <ul class="sp-notes">${p.notes.map((n) => `<li>${t(n)}</li>`).join('')}</ul>
+      <a class="sp-btn" href="#contact">${t(p.cta)}</a>
+    </div>
+  </section>`;
+}
+
+function location(c) {
+  const l = c.location;
+  return `
+  <section class="sp-sec sp-loc" id="location">
+    <div class="sp-wrap sp-split">
+      <div>
+        <p class="sp-eyebrow">${t(l.eyebrow)}</p>
+        <h2 class="sp-h2">${t(l.title)}</h2>
+        ${l.body.map((b) => `<p class="sp-body">${t(b)}</p>`).join('')}
+        <dl class="sp-dist">${l.distances.map((d) => `<div><dt>${t(d.place)}</dt><dd>${t(d.time)}</dd></div>`).join('')}</dl>
+      </div>
+      <figure class="sp-map">${map()}<figcaption>Koh Rong lies off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.</figcaption></figure>
+    </div>
+  </section>`;
+}
+
+// Schematic map of the coast: not to scale, positions approximate.
+function map() {
+  return `<svg viewBox="0 0 400 320" role="img" aria-label="Schematic map: Koh Rong island south-west of Sihanoukville">
+    <path class="land" d="M400 0H170c10 30 40 50 70 62 26 10 40 34 56 58 20 30 52 40 104 44Z"/>
+    <path class="land" d="M118 96c18-8 34 4 30 22-3 12 10 22 6 38-5 20-22 26-30 44-8 18-26 22-36 10-12-14-2-30-8-46-6-18-4-34 10-48 8-8 16-14 28-20Z"/>
+    <path class="land" d="M168 168c10-4 18 4 16 14s-10 22-20 18-8-28 4-32Z"/>
+    <circle class="pin" cx="112" cy="140" r="7"/><circle class="pin-ring" cx="112" cy="140" r="16"/>
+    <circle class="city" cx="262" cy="98" r="4"/>
+    <text x="20" y="104" class="lbl strong">Koh Rong</text>
+    <text x="270" y="92" class="lbl">Sihanoukville</text>
+    <text x="40" y="290" class="lbl sea">Gulf of Thailand</text>
+    <text x="300" y="30" class="lbl">Cambodia</text>
+  </svg>`;
+}
+
+function ownership(c) {
+  const o = c.ownership;
+  return `
+  <section class="sp-sec sp-own" id="ownership">
+    <div class="sp-wrap">
+      <p class="sp-eyebrow">${t(o.eyebrow)}</p>
+      <h2 class="sp-h2">${t(o.title)}</h2>
+      <div class="sp-own__body">${o.body.map((b) => `<p class="sp-body">${t(b)}</p>`).join('')}</div>
+      <ol class="sp-steps">${o.steps.map((s, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><h3>${t(s.title)}</h3><p>${t(s.body)}</p></li>`).join('')}</ol>
+    </div>
+  </section>`;
+}
+
+function faq(c) {
+  const f = c.faq;
+  return `
+  <section class="sp-sec sp-faq" id="faq">
+    <div class="sp-wrap sp-split">
+      <div>
+        <p class="sp-eyebrow">${t(f.eyebrow)}</p>
+        <h2 class="sp-h2">${t(f.title)}</h2>
+      </div>
+      <div class="sp-faq__list">
+        ${f.items.map((i) => `<details><summary>${t(i.q)}</summary><p>${t(i.a)}</p></details>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function lead(c) {
+  const l = c.lead, f = l.fields;
+  return `
+  <section class="sp-sec sp-lead" id="contact">
+    <div class="sp-wrap sp-split">
+      <div>
+        <p class="sp-eyebrow">${t(l.eyebrow)}</p>
+        <h2 class="sp-h2">${t(l.title)}</h2>
+        <p class="sp-body">${t(l.intro)}</p>
+        <dl class="sp-contact">
+          <div><dt>Email</dt><dd>${t(c.footer.contact.email)}</dd></div>
+          <div><dt>Phone</dt><dd>${t(c.footer.contact.phone)}</dd></div>
+          <div><dt>WhatsApp</dt><dd>${t(c.footer.contact.whatsapp)}</dd></div>
+        </dl>
+      </div>
+      <form class="sp-form" data-lead novalidate>
+        <label>${t(f.name)}<input name="name" autocomplete="name" required /></label>
+        <label>${t(f.email)}<input name="email" type="email" autocomplete="email" required /></label>
+        <label>${t(f.phone)}<input name="phone" type="tel" autocomplete="tel" /></label>
+        <label>${t(f.country)}<input name="country" autocomplete="country-name" /></label>
+        <label class="sp-full">${t(f.interest)}<select name="interest">${l.interests.map((i) => `<option value="${attr(i) || 'TBC'}">${esc(i)}</option>`).join('')}</select></label>
+        <label class="sp-full">${t(f.message)}<textarea name="message" rows="3"></textarea></label>
+        <label class="sp-check sp-full"><input type="checkbox" name="consent" required /><span>${t(l.consent).replace(esc(l.privacyLabel), `<a href="/privacy/">${esc(l.privacyLabel)}</a>`)}</span></label>
+        <input type="text" name="company" class="sp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="sp-btn sp-btn--block sp-full" type="submit">${t(l.submit)}</button>
+        <p class="sp-form__status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>`;
+}
+
+function footer(c) {
+  const f = c.footer;
+  return `
+  <footer class="sp-footer">
+    <div class="sp-wrap">
+      <p class="sp-footer__brand">${t(c.brand.name)} <span>${t(c.brand.tagline)}</span></p>
+      <p class="sp-footer__addr">${t(f.contact.address)}</p>
+      <p class="sp-footer__small">${t(f.disclaimer)}</p>
+      <p class="sp-footer__small">${t(f.legal)}</p>
+    </div>
+  </footer>`;
+}
+
+export function renderPage() {
+  const c = load('content.json');
+  const prices = load('prices.json');
+  const body = [header(c), '<main>', hero(c), project(c), residences(c), pricing(c, prices), location(c), ownership(c), faq(c), lead(c), '</main>', footer(c)].join('\n');
+  // Strings the browser script needs, kept small on purpose.
+  const client = { lead: { sending: c.lead.sending, success: c.lead.success, error: c.lead.error, notConnected: c.lead.notConnected } };
+  return { lang: c.meta.lang, head: head(c), body, client };
+}
+
+export function satoshiParadise() {
+  return {
+    name: 'satoshi-paradise-render',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        if (!ctx.filename.includes('satoshi-paradise')) return html;
+        if (/privacy[\\/]index\.html$/.test(ctx.filename)) {
+          const p = renderPrivacy();
+          return html.replace('<html lang="en">', `<html lang="${p.lang}">`).replace('<!--sp:head-->', p.head).replace('<!--sp:body-->', p.body);
+        }
+        const page = renderPage();
+        return html
+          .replace('<html lang="en">', `<html lang="${page.lang}">`)
+          .replace('<!--sp:head-->', page.head)
+          .replace('<!--sp:body-->', page.body)
+          .replace('<!--sp:client-->', `<script type="application/json" id="sp-client">${JSON.stringify(page.client).replace(/</g, '\\u003c')}</script>`);
+      },
+    },
+    handleHotUpdate({ file, server }) {
+      if (file.includes('satoshi-paradise') && /\.(json|md)$/.test(file)) server.ws.send({ type: 'full-reload' });
+    },
+  };
+}
