@@ -1,6 +1,6 @@
 # Satoshi Paradise landing page
 
-A one-page site for Satoshi Paradise, a residential project on Koh Rong island, Cambodia. It is built with Vite and three.js and lives in this folder on its own, separate from the Serica template at the repository root.
+A one-page site for Satoshi Paradise, a residential project on Koh Rong island, Cambodia. It is built with Vite, GSAP ScrollTrigger and Lenis and lives in this folder on its own, separate from the Serica template at the repository root.
 
 ## Run it
 
@@ -21,10 +21,13 @@ npm run preview   # serve dist/
 | `src/schema.json` | schema.org data (listing, place, FAQ) added to the page head |
 | `src/privacy.md` | Privacy policy draft, rendered at `/privacy/` |
 | `public/img/photos/` | Two Koh Rong photos from Wikimedia Commons (CC BY-SA), 960 and 1920 px, JPEG and WebP |
-| `public/img/og.jpg` | Share image (1200 x 630), a still of the hero scene |
+| `public/img/og.jpg` | Share image (1200 x 630), a crop of the developer's A1 render |
+| `public/img/drone/` | 120 frames of the June 2026 drone flight (WebP, 576 x 1024), picked at equal steps of motion, last frame first |
+| `public/img/iso/` | Developer cutaways of each building type, ground (`-0`) and upper floor (`-1`), background removed; `iso.json` holds sizes and the crop the house fills |
+| `public/img/estate/` | Developer renders per type (`main`, `a`, `b`), floor plan sheets, the type on the master plan, and the master plan base |
+| `src/plan.json` | The 50 homes traced from the master plan of 16 June 2026: id, type, position and size in metres |
 | `render.js` | Turns the JSON and Markdown into static HTML at build time |
-| `src/island.js` | The 3D island scene in the hero |
-| `src/main.js` | Header, mobile menu, loading the 3D scene, the lead form |
+| `src/main.js` | Smooth scroll, the drone frame scrub, the master plan picker, the house dialog, the floor wipe, the lead form |
 
 `render.js` writes all copy into the HTML at build time, so search engines and visitors without JavaScript see the full page. Edit the JSON files, never the HTML.
 
@@ -41,7 +44,8 @@ Still missing:
 - how long a reservation holds a home, and the monthly management fee
 - sales office address, email, phone and WhatsApp number
 - the domain (`meta.siteUrl`) and the form endpoint
-- real photos or renders of the project (the hero is an illustrative 3D scene, and the two photos show beaches about 9 km away)
+- the final number of homes: the master plan shows 50, an agency listing says 60
+- finished photos of the estate (the drone footage of June 2026 shows it under construction, and the two beach photos are about 9 km away)
 
 ## Prices
 
@@ -105,4 +109,4 @@ Any static host works. On Vercel, set the project root directory to `satoshi-par
 
 ## Licence
 
-Built on serica-estates-threejs (MIT). The 3D scene is procedural and uses no third-party models or textures.
+Built on serica-estates-threejs (MIT). Renders, cutaways, the master plan and the drone footage are the developer's own material. GSAP and Lenis are used under their own licences.
