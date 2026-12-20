@@ -81,6 +81,15 @@ The Koh Rong photos are CC BY-SA, so each shows its author and licence under it 
 - While any `[TBC` is left in `content.json` or `prices.json`, the page carries `<meta name="robots" content="noindex">`, so a half-filled page stays out of Google.
 - Fonts (Lato, Playfair Display) are self-hosted from `@fontsource`, so visitors' browsers make no request to Google.
 
+## More languages
+
+English (`src/content.json`) is the default at `/`. To add a language, for example Chinese:
+
+1. Add `src/content.zh.json` with the same keys and `meta.lang` set to `zh-Hans`.
+2. Copy `index.html` to `zh/index.html`.
+
+The build then renders `/zh/` with `<html lang="zh-Hans">`. Once `meta.siteUrl` is set, it also adds the page to `sitemap.xml` and writes hreflang links between the versions, with `x-default` on English. `:lang(zh)` in `style.css` falls back to PingFang SC, Noto Sans SC or Microsoft YaHei for Chinese text. A language switcher in the header is not built yet.
+
 ## Deploy
 
 Any static host works. On Vercel, set the project root directory to `satoshi-paradise`, the build command to `npm run build` and the output directory to `dist`.

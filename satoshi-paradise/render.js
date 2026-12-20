@@ -1,12 +1,23 @@
 // Renders satoshi-paradise/index.html at build and dev time from content.json and prices.json,
 // so every word and price is in the HTML that search engines and no-JS visitors get.
 // Edit copy in src/content.json and prices in src/prices.json, never here.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const load = (name) => JSON.parse(readFileSync(join(here, 'src', name), 'utf8'));
+
+// Extra languages: src/content.<code>.json plus <code>/index.html (a copy of index.html).
+// English (content.json) is the default and lives at /.
+export function languages() {
+  return readdirSync(join(here, 'src'))
+    .map((f) => f.match(/^content\.([a-z]{2,3}(?:-[A-Za-z]+)?)\.json$/))
+    .filter((m) => m && existsSync(join(here, m[1], 'index.html')))
+    .map((m) => m[1]);
+}
+const contentFor = (code) => load(code ? `content.${code}.json` : 'content.json');
+const pathFor = (code) => (code ? `/${code}/` : '/');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Escapes text and turns every "[TBC: ...]" into a visible placeholder chip.
@@ -25,7 +36,7 @@ const origin = (c) => (String(c.meta.siteUrl || '').includes('[TBC') ? '' : Stri
 // Keep the page out of search results while any placeholder is left.
 const hasPlaceholders = () => ['content.json', 'prices.json'].some((f) => readFileSync(join(here, 'src', f), 'utf8').includes('[TBC'));
 
-function head(c) {
+function head(c, code = '') {
   const m = c.meta;
   const site = origin(c);
   const abs = (p) => (site ? site + p : p);
@@ -36,8 +47,21 @@ function head(c) {
     <meta property="og:title" content="${attr(m.ogTitle)}" />
     <meta property="og:description" content="${attr(m.ogDescription)}" />
     <meta property="og:image" content="${attr(abs(m.ogImage))}" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />${alternates(c, code)}
     <script type="application/ld+json">${JSON.stringify(load('schema.json')).replace(/</g, '\\u003c')}</script>`;
+}
+
+// hreflang links between the language versions, with x-default on English.
+function alternates(c, code) {
+  const langs = languages();
+  const site = origin(c);
+  // hreflang needs absolute URLs, so it waits for meta.siteUrl.
+  if (!langs.length || !site) return '';
+  const href = (k) => `${site}${pathFor(k)}`;
+  const en = contentFor('');
+  const rows = [`<link rel="alternate" hreflang="${attr(en.meta.lang)}" href="${attr(href(''))}" />`, `<link rel="alternate" hreflang="x-default" href="${attr(href(''))}" />`];
+  for (const k of langs) rows.push(`<link rel="alternate" hreflang="${attr(contentFor(k).meta.lang)}" href="${attr(href(k))}" />`);
+  return rows.map((x) => `\n    ${x}`).join('');
 }
 
 // Small Markdown subset (headings, paragraphs, "-" lists, links) for src/privacy.md.
@@ -303,13 +327,13 @@ function footer(c) {
   </footer>`;
 }
 
-export function renderPage() {
-  const c = load('content.json');
+export function renderPage(code = '') {
+  const c = contentFor(code);
   const prices = load('prices.json');
   const body = [header(c), '<main>', hero(c), project(c), residences(c), pricing(c, prices), location(c), ownership(c), faq(c), lead(c), '</main>', footer(c)].join('\n');
   // Strings the browser script needs, kept small on purpose.
   const client = { lead: { sending: c.lead.sending, success: c.lead.success, error: c.lead.error, notConnected: c.lead.notConnected } };
-  return { lang: c.meta.lang, head: head(c), body, client };
+  return { lang: c.meta.lang, head: head(c, code), body, client };
 }
 
 export function satoshiParadise() {
@@ -323,7 +347,9 @@ export function satoshiParadise() {
           const p = renderPrivacy();
           return html.replace('<html lang="en">', `<html lang="${p.lang}">`).replace('<!--sp:head-->', p.head).replace('<!--sp:body-->', p.body);
         }
-        const page = renderPage();
+        const m = ctx.filename.match(/[\\/]([a-z]{2,3}(?:-[A-Za-z]+)?)[\\/]index\.html$/);
+        const code = m && languages().includes(m[1]) ? m[1] : '';
+        const page = renderPage(code);
         return html
           .replace('<html lang="en">', `<html lang="${page.lang}">`)
           .replace('<!--sp:head-->', page.head)
@@ -335,7 +361,7 @@ export function satoshiParadise() {
     generateBundle() {
       const site = origin(load('content.json'));
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}` });
-      if (site) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n</urlset>\n` });
+      if (site) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${['', ...languages()].map((k) => `<url><loc>${site}${pathFor(k)}</loc></url>`).join('\n  ')}\n</urlset>\n` });
     },
     handleHotUpdate({ file, server }) {
       if (file.includes('satoshi-paradise') && /\.(json|md)$/.test(file)) server.ws.send({ type: 'full-reload' });
