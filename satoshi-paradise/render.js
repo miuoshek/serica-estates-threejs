@@ -125,7 +125,7 @@ function header(c, code = '') {
   <header class="sp-header" data-header>
     <div class="sp-wrap sp-header__in">
       <a class="sp-brand" href="#top">
-        <span class="sp-brand__name">${t(c.brand.name)}</span>
+        <img class="sp-brand__logo" src="/img/brand/logo-word-cream.svg" alt="${attr(c.brand.name)}" width="148" height="50" />
         <span class="sp-brand__tag">${t(c.brand.tagline)}</span>
       </a>
       <nav class="sp-nav" id="sp-nav" aria-label="${attr(c.ui.navLabel)}">
@@ -138,27 +138,158 @@ function header(c, code = '') {
   </header>`;
 }
 
+// Home flow on the developer's own material, in the order of the Burj Al Waha workflow:
+// drone flight scrubbed by the scroll, the master plan to choose a house, the house with its floors, the card.
+const img = (code, name) => `/img/estate/${code.toLowerCase()}/${name}`;
+const ISO = { A1: 'A1', A2: 'A2', B1: 'B', B2: 'B', C1: 'C1', C2: 'C2', C3: 'C34', C4: 'C34' };
+const BUILDINGS = [['A1', 'A1'], ['A2', 'A2'], ['B', 'B1 + B2'], ['C1', 'C1'], ['C2', 'C2'], ['C34', 'C3 + C4']];
+const iso = (key, lvl, w = 1600) => `/img/iso/${key}-${lvl}-${w}.webp`;
+const isoMeta = () => JSON.parse(readFileSync(join(here, 'public', 'img', 'iso', 'iso.json'), 'utf8'));
+// the stage shows only the part of the cutaway the house fills, so the house is as large as the column allows
+const cropVars = (mm) => { const [x0, y0, x1, y1] = mm.crop; return `--x0:${x0};--y0:${y0};--cw:${+(x1 - x0).toFixed(4)};--ch:${+(y1 - y0).toFixed(4)};--arn:${mm.ar}`; };
+const droneMeta = () => JSON.parse(readFileSync(join(here, 'public', 'img', 'drone', 'frames.json'), 'utf8'));
+
 function hero(c) {
-  const h = c.hero;
+  const d = c.drone, f = droneMeta();
   return `
-  <section class="sp-hero" id="top">
-    <div class="sp-hero__bg" aria-hidden="true"><canvas class="sp-hero__canvas" data-island></canvas></div>
-    <div class="sp-wrap sp-hero__in">
-      <p class="sp-eyebrow">${t(h.eyebrow)}</p>
-      <h1 class="sp-hero__title">${t(h.title)}</h1>
-      <p class="sp-hero__lead">${t(h.lead)}</p>
-      <div class="sp-ctas">
-        <a class="sp-btn" href="#contact">${t(h.ctaPrimary)}</a>
-        <a class="sp-btn sp-btn--ghost" href="${whatsapp(c)}"${whatsapp(c).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t(h.ctaSecondary)}</a>
+  <section class="sp-fly" id="top" data-fly data-count="${f.count}" aria-labelledby="sp-fly-title">
+    <div class="sp-fly__stick">
+      <canvas class="sp-fly__amb" width="32" height="18" data-fly-amb aria-hidden="true"></canvas>
+      <figure class="sp-fly__media">
+        <img class="sp-fly__first" src="/img/drone/0001.webp" alt="${attr(d.frameAlt)}" width="${f.w}" height="${f.h}" fetchpriority="high" data-fly-first />
+        <canvas class="sp-fly__canvas" data-fly-canvas aria-hidden="true"></canvas>
+        <figcaption class="sp-fly__cap">${t(d.caption)}</figcaption>
+      </figure>
+      <div class="sp-fly__text">
+        <p class="sp-eyebrow">${t(d.eyebrow)}</p>
+        <h1 class="sp-fly__title" id="sp-fly-title">${t(d.title)}</h1>
+        <p class="sp-fly__lead">${t(d.lead)}</p>
+        <div class="sp-ctas">
+          <a class="sp-btn" href="#plan">${t(d.ctaPrimary)}</a>
+          <a class="sp-btn sp-btn--ghost" href="#contact">${t(d.ctaSecondary)}</a>
+        </div>
+        <ol class="sp-fly__chapters" aria-hidden="true">
+          ${d.chapters.map((ch, i) => `<li data-at="${ch.at}"${i === 0 ? ' class="is-on"' : ''}><span>${String(i + 1).padStart(2, '0')}</span>${t(ch.label)}</li>`).join('')}
+        </ol>
       </div>
-      <p class="sp-hero__note">${t(h.note)}</p>
-      <p class="sp-hero__scene">${t(h.sceneNote)}</p>
+      <div class="sp-fly__bar" aria-hidden="true"><i data-fly-bar></i></div>
+      <p class="sp-fly__cue" aria-hidden="true">${t(d.scroll)}</p>
     </div>
   </section>
   <section class="sp-facts" aria-label="${attr(c.ui.factsLabel)}">
     <dl class="sp-wrap sp-facts__in">
       ${c.facts.map((f) => `<div><dt>${t(f.value)}</dt><dd>${t(f.label)}</dd></div>`).join('')}
     </dl>
+  </section>`;
+}
+
+// The master plan as the house picker: the drawing is the developer's, the outlines are traced from it (src/plan.json).
+function plan(c) {
+  const e = c.estate, P = load('plan.json'), S = P.scale, CX = 896, CY = 314, total = P.units.length;
+  const kind = (code) => (e.types.find((ty) => ty.code === code) || {}).kind || '';
+  const r = (n) => Math.round(n * 10) / 10;
+  return `
+  <section class="sp-sec sp-plan" id="plan" aria-labelledby="sp-plan-title">
+    <div class="sp-wrap">
+      <div class="sp-plan__head">
+        <div>
+          <p class="sp-eyebrow">${t(e.eyebrow)}</p>
+          <h2 class="sp-h2" id="sp-plan-title">${t(e.title)}</h2>
+        </div>
+        <p class="sp-body">${t(e.lead)}</p>
+      </div>
+      <div class="sp-chips" id="sp-types" role="group" aria-label="${attr(e.chipsLabel)}">
+        <button type="button" data-type-chip="all" aria-pressed="true">${t(e.chipAll)} <span>${total}</span></button>
+        ${e.types.map((ty) => `<button type="button" data-type-chip="${ty.code}" aria-pressed="false"><b>${ty.code}</b> ${t(ty.kind)} <span>${ty.count}</span></button>`).join('')}
+      </div>
+      <div class="sp-plan__scroll">
+        <div class="sp-plan__sheet" data-plan>
+          <img src="/img/estate/masterplan-base.webp" alt="${attr(e.planAlt)}" width="1763" height="444" loading="lazy" decoding="async" />
+          <svg viewBox="24 104 1763 444" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${attr(e.chipsLabel)}">
+            ${P.units.map((u) => `<a href="#plan" data-unit="${u.id}" data-type="${u.type}" aria-label="${attr(`${u.sub || u.type}, ${kind(u.type)}`)}"><rect x="${r(CX + (u.x - u.w / 2) * S)}" y="${r(CY + (u.z - u.d / 2) * S)}" width="${r(u.w * S)}" height="${r(u.d * S)}" rx="2" /></a>`).join('')}
+          </svg>
+          <div class="sp-plan__tip" data-plan-tip hidden aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="sp-plan__hint" data-hint data-touch="${attr(e.hintTouch)}">${t(e.hint)}</p>
+      <p class="sp-table__source">${t(e.note)}</p>
+    </div>
+  </section>
+  ${home(c)}`;
+}
+
+// The chosen house: a dialog with its views (exterior renders, ground floor, upper floor, floor plan, place on the plan) and its card.
+function home(c) {
+  const k = c.estate.card;
+  const views = [['exterior', k.exterior], ['ground', k.ground], ['upper', k.upper], ['plan', k.plan], ['where', k.where]];
+  return `
+  <dialog class="sp-home" data-home aria-labelledby="sp-home-title">
+    <div class="sp-home__in">
+      <div class="sp-home__stage">
+        <div class="sp-home__views" data-views></div>
+        <div class="sp-home__tabs" role="tablist" aria-label="${attr(k.views)}">
+          ${views.map(([v, label], i) => `<button type="button" role="tab" data-view="${v}" aria-selected="${i === 0}">${t(label)}</button>`).join('')}
+        </div>
+        <p class="sp-home__cap" data-home-cap></p>
+      </div>
+      <div class="sp-home__card" data-home-card></div>
+      <button type="button" class="sp-home__x" data-home-close aria-label="${attr(k.close)}">×</button>
+    </div>
+  </dialog>`;
+}
+
+// Floor by floor: the developer's cutaways in the same camera, the scroll sets the upper floor down on the ground floor.
+function floors(c) {
+  const f = c.floors, m = isoMeta(), first = BUILDINGS[1][0];
+  return `
+  <section class="sp-floors" id="floors" data-floors aria-labelledby="sp-floors-title">
+    <div class="sp-floors__stick">
+      <div class="sp-wrap sp-floors__in">
+        <div class="sp-floors__text">
+          <p class="sp-eyebrow">${t(f.eyebrow)}</p>
+          <h2 class="sp-h2" id="sp-floors-title">${t(f.title)}</h2>
+          <p class="sp-body">${t(f.body)}</p>
+          <div class="sp-chips sp-chips--light" role="group" aria-label="${attr(f.typesLabel)}">
+            ${BUILDINGS.map(([key, label]) => `<button type="button" data-building="${key}" aria-pressed="${key === first}">${t(label)}</button>`).join('')}
+          </div>
+          <div class="sp-floors__levels" role="group" aria-label="${attr(`${f.ground} / ${f.upper}`)}">
+            <button type="button" data-level="0" aria-pressed="true">${t(f.ground)}</button>
+            <button type="button" data-level="1" aria-pressed="false">${t(f.upper)}</button>
+          </div>
+          <p class="sp-table__source">${t(f.note)}</p>
+        </div>
+        <div class="sp-floors__stage" data-floors-stage data-level="0" style="${cropVars(m[first])}">
+          <img class="sp-floors__g" data-iso="0" src="${iso(first, 0)}" srcset="${iso(first, 0, 900)} 900w, ${iso(first, 0)} 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="${attr(`${first}, ${f.ground}`)}" width="${m[first].w}" height="${m[first].h}" loading="lazy" decoding="async" />
+          <img class="sp-floors__u sp-up" data-iso="1" src="${iso(first, 1)}" srcset="${iso(first, 1, 900)} 900w, ${iso(first, 1)} 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="${attr(`${first}, ${f.upper}`)}" width="${m[first].w}" height="${m[first].h}" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function inside(c) {
+  const s = c.inside;
+  return `
+  <section class="sp-sec sp-inside" id="inside">
+    <div class="sp-wrap">
+      <p class="sp-eyebrow">${t(s.eyebrow)}</p>
+      <h2 class="sp-h2">${t(s.title)}</h2>
+      <p class="sp-body sp-body--intro">${t(s.body)}</p>
+      <div class="sp-gallery">${s.items.map((it, i) => `<figure class="sp-gallery__i sp-gallery__i--${i}"><img src="/img/estate/inside/${it.id}-1600.webp" alt="${attr(it.alt)}" width="1536" height="1024" loading="lazy" decoding="async" /></figure>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function amenities(c) {
+  const s = c.amenities;
+  return `
+  <section class="sp-sec sp-amen" id="amenities">
+    <div class="sp-wrap">
+      <p class="sp-eyebrow">${t(s.eyebrow)}</p>
+      <h2 class="sp-h2">${t(s.title)}</h2>
+      <ul class="sp-amen__list">${s.items.map((it) => `<li><img src="/img/estate/amenities/${it.id}-1200.webp" alt="${attr(it.alt)}" loading="lazy" decoding="async" /><span>${t(it.title)}</span></li>`).join('')}</ul>
+      <p class="sp-table__source">${t(s.note)}</p>
+    </div>
   </section>`;
 }
 
@@ -197,7 +328,7 @@ function project(c) {
 }
 
 function residences(c) {
-  const r = c.residences;
+  const r = c.residences, e = c.estate, k = e.card;
   return `
   <section class="sp-sec sp-res" id="residences">
     <div class="sp-wrap">
@@ -205,17 +336,24 @@ function residences(c) {
       <h2 class="sp-h2">${t(r.title)}</h2>
       <p class="sp-body sp-body--intro">${t(r.intro)}</p>
       <div class="sp-types">
-        ${r.types.map((ty) => `
-        <article class="sp-type">
-          <div class="sp-type__plan"><span>${t(r.planNote)}</span></div>
+        ${e.types.map((ty) => `
+        <article class="sp-type" id="type-${ty.code.toLowerCase()}">
+          <img class="sp-type__img" src="${img(ty.code, 'main-800.webp')}" alt="${attr(`${ty.code}, ${ty.kind}: ${k.renderLabel}`)}" loading="lazy" decoding="async" />
           <div class="sp-type__txt">
-            <h3>${t(ty.name)}</h3>
-            <p class="sp-type__area">${t(ty.area)}</p>
+            <p class="sp-type__code">${t(ty.code)}</p>
+            <h3>${t(ty.kind)}</h3>
             <p>${t(ty.body)}</p>
-            <ul>${ty.features.map((f) => `<li>${t(f)}</li>`).join('')}</ul>
+            <ul>
+              <li>${t(ty.areaShort)}, ${t(String(ty.floors))} ${t(k.floors.toLowerCase())}</li>
+              <li>${t(String(ty.beds))} ${t(k.beds.toLowerCase())}, ${t(String(ty.baths))} ${t(k.baths.toLowerCase())}</li>
+              <li>${t(ty.pool)}</li>
+              <li><strong>${t(ty.price)}</strong></li>
+            </ul>
+            <p class="sp-type__links"><a href="#plan" data-type-open="${ty.code}" data-view-open="ground">${t(k.ground)}</a> <a href="#plan" data-type-open="${ty.code}" data-view-open="plan">${t(k.plan)}</a> <a href="#plan" data-type-open="${ty.code}" data-view-open="where">${t(k.where)}</a> <a href="#plan" data-type-open="${ty.code}" data-view-open="exterior">${t(e.ctaPrimary)}</a></p>
           </div>
         </article>`).join('')}
       </div>
+      <p class="sp-table__source">${t(k.areaNote)} ${t(k.priceNote)}</p>
     </div>
   </section>`;
 }
@@ -356,9 +494,9 @@ function footer(c) {
 export function renderPage(code = '') {
   const c = contentFor(code);
   const prices = pricesFor(code);
-  const body = [`<a class="sp-skip" href="#project">${t(c.ui.skip)}</a>`, header(c, code), '<main>', hero(c), project(c), residences(c), pricing(c, prices), location(c), ownership(c), faq(c), lead(c), '</main>', footer(c)].join('\n');
+  const body = [`<a class="sp-skip" href="#plan">${t(c.ui.skip)}</a>`, header(c, code), '<main>', hero(c), plan(c), floors(c), project(c), residences(c), inside(c), amenities(c), pricing(c, prices), location(c), ownership(c), faq(c), lead(c), '</main>', footer(c)].join('\n');
   // Strings the browser script needs, kept small on purpose.
-  const client = { lead: { sending: c.lead.sending, success: c.lead.success, error: c.lead.error, notConnected: c.lead.notConnected } };
+  const client = { lead: { sending: c.lead.sending, success: c.lead.success, error: c.lead.error, notConnected: c.lead.notConnected }, estate: { card: c.estate.card, types: c.estate.types, iso: ISO, units: load('plan.json').units.map((u) => ({ id: u.id, type: u.type, sub: u.sub })) }, floors: { ground: c.floors.ground, upper: c.floors.upper, crop: Object.fromEntries(Object.entries(isoMeta()).map(([k, v]) => [k, cropVars(v)])) } };
   return { lang: c.meta.lang, head: head(c, code), body, client };
 }
 

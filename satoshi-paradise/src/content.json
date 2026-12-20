@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Satoshi Paradise | New residences on Koh Rong island, Cambodia",
-    "description": "Satoshi Paradise is a resort of 60 houses and villas on the east coast of Koh Rong island, Cambodia, 30 to 60 minutes by ferry from Sihanoukville. Get the price list and floor plans.",
+    "description": "Satoshi Paradise is a resort of houses and villas on the east coast of Koh Rong island, Cambodia, 30 to 60 minutes by ferry from Sihanoukville. Get the price list and floor plans.",
     "ogTitle": "Satoshi Paradise on Koh Rong island",
     "ogDescription": "Two- and three-bedroom houses and villas from USD 179,000 on Koh Rong, an island in the Gulf of Thailand. Get the price list.",
     "lang": "en",
@@ -19,20 +19,20 @@
   },
   "facts": [
     {
+      "value": "8",
+      "label": "home types"
+    },
+    {
+      "value": "56 to 122 m²",
+      "label": "per home, on two floors"
+    },
+    {
       "value": "25 km",
       "label": "from Sihanoukville"
     },
     {
-      "value": "30 to 60 min",
-      "label": "by fast ferry"
-    },
-    {
-      "value": "43 km",
-      "label": "of beaches on the island"
-    },
-    {
-      "value": "60",
-      "label": "two-storey houses and villas"
+      "value": "Infinity pool",
+      "label": "fitness, restaurant, concierge"
     }
   ],
   "project": {
@@ -40,7 +40,7 @@
     "title": "Satoshi Paradise",
     "body": [
       "Satoshi Paradise is a new resort of houses and villas on Koh Rong, an island in the Gulf of Thailand.",
-      "It has 60 two-storey homes on the east coast of the island, next to a mangrove forest with a path to the beach. Every home is delivered fully furnished.",
+      "The developer's master plan of 16 June 2026 shows 50 homes on the east coast of the island [TBC: final number of homes, an agency listing gives 60], next to a mangrove forest with a path to the beach. Every home is delivered fully furnished.",
       "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: developer name and whether the first phase has been handed over]"
     ],
     "points": [
@@ -51,8 +51,8 @@
   },
   "residences": {
     "eyebrow": "Residences",
-    "title": "Two- and three-bedroom homes",
-    "intro": "Every home has two floors and comes fully furnished, with a kitchenette and air conditioning in the bedrooms and living room. Some homes have a private pool, and the others share a pool with their cluster.",
+    "title": "Eight types of home",
+    "intro": "Every home has two floors. Villas A1 and A2 have their own pools; the suites and apartments share pools and the large infinity pool. Floor plans and the place of each type on the master plan come from the developer.",
     "types": [
       {
         "id": "c1",
@@ -245,10 +245,18 @@
     }
   },
   "brand": {
-    "name": "Satoshi Paradise",
+    "name": "Satoshi's Paradise",
     "tagline": "Koh Rong · Cambodia"
   },
   "nav": [
+    {
+      "label": "Choose a home",
+      "href": "#plan"
+    },
+    {
+      "label": "Floors",
+      "href": "#floors"
+    },
     {
       "label": "Project",
       "href": "#project"
@@ -323,5 +331,276 @@
     "photoBy": "Photo",
     "photoVia": "via Wikimedia Commons",
     "sep": ". "
+  },
+  "estate": {
+    "eyebrow": "The master plan",
+    "title": "Choose your home",
+    "lead": "The developer's master plan of 16 June 2026 with all 50 homes. Pick a type or a house to see its visualisations, both floors and the price.",
+    "ctaPrimary": "Choose a home",
+    "ctaSecondary": "Get the price list",
+    "chipsLabel": "Home types",
+    "chipAll": "All homes",
+    "hint": "Point at a house to see its type. Click to open it.",
+    "hintTouch": "Tap a house to open it.",
+    "note": "Master plan of 16 June 2026. House outlines are traced from it. The developer renders are visualisations.",
+    "card": {
+      "area": "Floor area",
+      "beds": "Bedrooms",
+      "baths": "Bathrooms",
+      "floors": "Floors",
+      "pool": "Pool",
+      "price": "Price",
+      "count": "{n} homes of this type on the master plan",
+      "renders": "Visualisations",
+      "plan": "Floor plan",
+      "where": "On the master plan",
+      "enquire": "Ask about this home",
+      "back": "Back to the estate",
+      "close": "Close",
+      "renderLabel": "Developer visualisation",
+      "prev": "Previous",
+      "next": "Next",
+      "areaNote": "Net floor area from the developer's sales materials. The agency price list gives larger areas, probably with terraces. [TBC: area basis]",
+      "priceNote": "Developer price list of 27 November 2026, published by an agency, subject to confirmation by the developer.",
+      "exterior": "Exterior",
+      "ground": "Ground floor",
+      "upper": "Upper floor",
+      "views": "Views of this home",
+      "shared": "{a} and {b} share this building"
+    },
+    "types": [
+      {
+        "code": "A1",
+        "kind": "Pool villa",
+        "body": "Detached villa with its own pool beside the house.",
+        "pool": "Private pool",
+        "beds": 3,
+        "baths": 3,
+        "floors": 2,
+        "area": 119,
+        "count": 3,
+        "areaShort": "≈ 119 m²",
+        "price": "From USD 299,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "A2",
+        "kind": "Pool villa",
+        "body": "Detached L-shaped villa with a private pool along its side.",
+        "pool": "Private pool",
+        "beds": 3,
+        "baths": 3,
+        "floors": 2,
+        "area": 122,
+        "count": 6,
+        "areaShort": "≈ 122 m²",
+        "price": "From USD 299,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "B1",
+        "kind": "Twin residence",
+        "body": "One half of a pair of twin houses on the inner road.",
+        "pool": "[TBC: private or shared pool]",
+        "beds": 1,
+        "baths": 3,
+        "floors": 2,
+        "area": 74,
+        "count": 6,
+        "areaShort": "≈ 74 m²",
+        "price": "Price on request",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "B2",
+        "kind": "Twin residence",
+        "body": "The smaller half of a pair of twin houses on the inner road.",
+        "pool": "[TBC: private or shared pool]",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 56,
+        "count": 6,
+        "areaShort": "≈ 56 m²",
+        "price": "From USD 219,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C1",
+        "kind": "Suite with shared garden",
+        "body": "Terraced suites in threes (C1a, C1b, C1c) around a shared pool and garden.",
+        "pool": "Shared pool and the infinity pool",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 65,
+        "count": 18,
+        "areaShort": "≈ 65 m²",
+        "price": "From USD 179,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C2",
+        "kind": "Suite with shared garden",
+        "body": "Semi-detached suites on the south side of the estate.",
+        "pool": "Shared pools and the infinity pool",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 73,
+        "count": 6,
+        "areaShort": "≈ 73 m²",
+        "price": "From USD 215,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C3",
+        "kind": "Apartment with shared lounge",
+        "body": "Apartment next to a shared lounge area.",
+        "pool": "Shared pools and the infinity pool",
+        "beds": 1,
+        "baths": 2,
+        "floors": 2,
+        "area": 82,
+        "count": 2,
+        "areaShort": "≈ 82 m²",
+        "price": "Price on request",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C4",
+        "kind": "Apartment with shared lounge",
+        "body": "Apartment next to a shared lounge area, one of them by the main pool.",
+        "pool": "Shared pools and the infinity pool",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 72,
+        "count": 3,
+        "areaShort": "≈ 72 m²",
+        "price": "Price on request",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "planAlt": "Master plan of Satoshi's Paradise: 50 homes in eight types, the shared pools, the restaurant and the main pool"
+  },
+  "inside": {
+    "eyebrow": "Inside",
+    "title": "Interiors made for the island",
+    "body": "Lime-washed beige walls, wood panels with LED light, stone worktops and 60 by 60 cm floor tiles, as in the interior brief of the project. Images are visualisations.",
+    "items": [
+      {
+        "id": "salon",
+        "alt": "Living room with a beige sofa, wood panels and tall windows"
+      },
+      {
+        "id": "kitchen",
+        "alt": "Kitchen and dining area with a stone worktop"
+      },
+      {
+        "id": "bedroom",
+        "alt": "Bedroom with linen bedding and wood details"
+      },
+      {
+        "id": "bathroom",
+        "alt": "Bathroom with stone and wood finishes"
+      }
+    ]
+  },
+  "amenities": {
+    "eyebrow": "On the estate",
+    "title": "Pools, the mangrove and the beach",
+    "items": [
+      {
+        "id": "pool-villa",
+        "title": "Villas with private pools",
+        "alt": "A villa with its private pool"
+      },
+      {
+        "id": "infinity",
+        "title": "Shared pools and a large infinity pool",
+        "alt": "Shared pool between the suites"
+      },
+      {
+        "id": "boardwalk",
+        "title": "A boardwalk through the mangrove to the beach",
+        "alt": "Wooden boardwalk through mangrove trees"
+      },
+      {
+        "id": "rental",
+        "title": "Rental management for owners who want it",
+        "alt": "Terrace of a home on the estate"
+      }
+    ],
+    "note": "All images are developer visualisations."
+  },
+  "drone": {
+    "eyebrow": "Koh Rong island, Cambodia",
+    "title": "Satoshi's Paradise",
+    "lead": "Fifty homes in eight types between the mangrove and the beach on the east coast of Koh Rong. Scroll to fly from the sea to the estate.",
+    "chapters": [
+      {
+        "at": 0,
+        "label": "The beach at low tide"
+      },
+      {
+        "at": 0.17,
+        "label": "The mangrove"
+      },
+      {
+        "at": 0.33,
+        "label": "The lagoon pool"
+      },
+      {
+        "at": 0.5,
+        "label": "The homes"
+      }
+    ],
+    "caption": "Drone footage of the site, June 2026. The estate is under construction.",
+    "scroll": "Scroll",
+    "ctaPrimary": "Choose a home",
+    "ctaSecondary": "Get the price list",
+    "frameAlt": "Drone flight from the beach over the mangrove to the Satoshi's Paradise construction site, June 2026"
+  },
+  "floors": {
+    "eyebrow": "Floor by floor",
+    "title": "Step inside, one floor at a time",
+    "body": "The developer's cutaway visualisations of each type. Scroll and the upper floor settles onto the ground floor.",
+    "ground": "Ground floor",
+    "upper": "Upper floor",
+    "typesLabel": "Building type",
+    "note": "Developer cutaway visualisations. Furniture and finishes are an example: the interior is finished to the buyer's choice."
   }
 }
