@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "title": "Satoshi Paradise | 柬埔寨高龙岛全新住宅",
+    "description": "Satoshi Paradise 是柬埔寨高龙岛东海岸的住宅和别墅度假村项目，从西哈努克城乘渡轮约30至60分钟。获取价格表和户型图。",
+    "ogTitle": "高龙岛上的 Satoshi Paradise",
+    "ogDescription": "泰国湾高龙岛上的两居室和三居室住宅及别墅，起价179,000美元。获取价格表。",
+    "lang": "zh-Hans",
+    "siteUrl": "[TBC: domain, for example https://satoshiparadise.com]",
+    "ogImage": "/img/og.jpg"
+  },
+  "hero": {
+    "eyebrow": "柬埔寨 高龙岛",
+    "title": "Satoshi Paradise，高龙岛上的全新住宅",
+    "lead": "高龙岛位于泰国湾，距柬埔寨海岸约25公里，从西哈努克城乘渡轮约30至60分钟。",
+    "ctaPrimary": "获取价格表",
+    "ctaSecondary": "WhatsApp 咨询",
+    "note": "根据开发商2026年11月27日的价格表，住宅起价179,000美元，以开发商最终确认为准。",
+    "sceneNote": "热带岛屿的示意3D场景，并非项目实地。"
+  },
+  "facts": [
+    {
+      "value": "8",
+      "label": "种户型"
+    },
+    {
+      "value": "56 至 122 平方米",
+      "label": "每套，两层"
+    },
+    {
+      "value": "25 km",
+      "label": "距西哈努克港"
+    },
+    {
+      "value": "无边泳池",
+      "label": "健身房、餐厅、礼宾服务"
+    }
+  ],
+  "project": {
+    "eyebrow": "项目",
+    "title": "Satoshi Paradise",
+    "body": [
+      "Satoshi Paradise 是泰国湾高龙岛上的全新度假村，由住宅和别墅组成。",
+      "开发商2026年6月16日的总平面图显示，项目在岛屿东海岸共有50套住宅 [TBC: 最终住宅数量，中介资料为60栋]，毗邻红树林，有小路通往海滩。每栋住宅均配齐家具交付。",
+      "首期原定于2026年12月15日交付，整个度假村原定于2027年5月完工。[TBC: developer name and whether the first phase has been handed over]"
+    ],
+    "points": [
+      "两居室和三居室住宅，面积65至131平方米",
+      "[TBC: views]",
+      "公共泳池、部分住宅配私人泳池、健身房、封闭式社区，以及规划中的餐厅和接待处"
+    ]
+  },
+  "residences": {
+    "eyebrow": "住宅",
+    "title": "八种户型",
+    "intro": "每套住宅均为两层。A1 和 A2 别墅带私人泳池；套房和公寓共享泳池及大型无边泳池。户型图和各户型在总平面图上的位置均来自开发商。",
+    "types": [
+      {
+        "id": "c1",
+        "name": "C1 联排套房",
+        "area": "65.18至68.19平方米",
+        "body": "两层两居室，紧邻组团共用泳池。",
+        "features": [
+          "2间卧室、1间浴室和1间客用洗手间",
+          "共用泳池",
+          "起价179,000美元"
+        ]
+      },
+      {
+        "id": "b2",
+        "name": "B2 私人泳池住宅",
+        "area": "77.40平方米",
+        "body": "两居室，自带私人泳池。",
+        "features": [
+          "2间卧室，[TBC: bathrooms]",
+          "私人泳池",
+          "起价219,000美元"
+        ]
+      },
+      {
+        "id": "c2",
+        "name": "C2 双拼套房",
+        "area": "81.81平方米",
+        "body": "两层两居室，客厅连厨房面积约28.5平方米。",
+        "features": [
+          "2间卧室、1间浴室和1间客用洗手间",
+          "共用或私人泳池，视具体住宅而定",
+          "起价215,000美元"
+        ]
+      },
+      {
+        "id": "villa",
+        "name": "A1或A2独栋别墅",
+        "area": "125.24至131.14平方米",
+        "body": "两层三居室，客厅和餐厅更宽敞。",
+        "features": [
+          "3间卧室、2间浴室和1间客用洗手间",
+          "A2配私人泳池",
+          "起价299,000美元"
+        ]
+      }
+    ],
+    "planNote": "[TBC: floor plan]"
+  },
+  "pricing": {
+    "eyebrow": "价格",
+    "title": "住宅起价179,000美元",
+    "intro": "下表列出各户型的起价。完整价格表列出每套住宅的编号、面积和价格。",
+    "notes": [
+      "价格取决于户型、具体面积以及是否带私人泳池。",
+      "支付5,000美元定金即可预留住宅。之后在签约后3天内支付30%，主体结构阶段支付30%，装修阶段支付30%，交房时支付10%。",
+      "价格之外，还需支付信托费用（五年约5,630美元）以及按应税价值4%计算的转让税。",
+      "本页数据来自开发商价格表和公开房源信息，以开发商最终确认为准。签订买卖合同前，价格可能调整。"
+    ],
+    "cta": "索取价格表",
+    "tableLabel": "价格表"
+  },
+  "location": {
+    "eyebrow": "位置",
+    "title": "高龙岛，泰国湾",
+    "body": [
+      "高龙岛面积78平方公里，距西哈努克城约25公里。岛上海岸线长61公里，其中海滩43公里。",
+      "高龙岛自2019年起隶属高龙市。高龙海洋国家公园设立于2018年，是柬埔寨第一个海洋国家公园。",
+      "Satoshi Paradise 位于岛屿东海岸的 Daeum Tkov 村，介于 Long Set 海滩和 You & Me 度假区之间。"
+    ],
+    "distances": [
+      {
+        "place": "西哈努克城码头",
+        "time": "乘快艇30至60分钟"
+      },
+      {
+        "place": "Long Set 海滩及渡轮码头",
+        "time": "约2.5公里，车程5至10分钟"
+      },
+      {
+        "place": "Koh Touch 渡轮码头",
+        "time": "约5.5公里，车程15至20分钟"
+      },
+      {
+        "place": "长滩和 Sok San 海滩",
+        "time": "约9公里，车程15至20分钟"
+      }
+    ]
+  },
+  "ownership": {
+    "eyebrow": "产权",
+    "title": "外国买家如何在柬埔寨拥有房产",
+    "body": [
+      "在柬埔寨，外国人不能直接拥有土地，而住宅或别墅连同土地一起出售。",
+      "在 Satoshi Paradise，外国买家通过信托购买。持牌的柬埔寨受托人持有法定产权，信托契约列明您的权利，包括租金收入、转售和继承。",
+      "购房文件为高棉语和英语版本，可远程签署。",
+      "以上为一般信息，不构成法律意见。建议您咨询自己的律师。"
+    ],
+    "steps": [
+      {
+        "title": "选择",
+        "body": "从价格表中挑选住宅。"
+      },
+      {
+        "title": "预订",
+        "body": "支付5,000美元定金预留住宅。[TBC: how long the home is held]"
+      },
+      {
+        "title": "签约",
+        "body": "签署购房协议和信托契约，然后在交房前分四期付款。"
+      },
+      {
+        "title": "入住或出租",
+        "body": "首期原定于2026年12月15日交付，整个度假村原定于2027年5月完工。[TBC: handover status of the first phase]"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "买家常问的问题",
+    "items": [
+      {
+        "q": "外国人可以在柬埔寨买房吗？",
+        "a": "可以。外国人不能直接拥有土地，因此在 Satoshi Paradise，外国买家通过由持牌柬埔寨受托人管理的信托购买。请让您的律师根据您的情况审查信托契约。"
+      },
+      {
+        "q": "如何前往高龙岛？",
+        "a": "先飞抵金边或西哈努克城，再从西哈努克城乘快艇前往。航程约30至60分钟，Long Set 码头距度假村约2.5公里。"
+      },
+      {
+        "q": "可以用比特币或其他加密货币付款吗？",
+        "a": "价格以美元计。如需了解其他付款方式，请咨询我们，我们会说明柬埔寨法规下可行的做法。"
+      },
+      {
+        "q": "开发商是谁？",
+        "a": "[TBC: developer name, licence and track record]"
+      },
+      {
+        "q": "项目何时完工？",
+        "a": "首期原定于2026年12月15日交付，整个度假村原定于2027年5月完工。[TBC: handover status of the first phase]"
+      },
+      {
+        "q": "我可以出租我的住宅吗？",
+        "a": "可以。运营方将住宅出租给度假客人，并收取租金收入的35%。同一户型的住宅平均分配租金收入，您每年最多可在自己的住宅中居住45天。"
+      },
+      {
+        "q": "持有住宅需要哪些费用？",
+        "a": "[TBC: monthly management fee and utilities]"
+      },
+      {
+        "q": "如何获取价格表？",
+        "a": "填写下方表格，我们会通过电子邮件发送价格表。"
+      }
+    ]
+  },
+  "lead": {
+    "eyebrow": "价格表",
+    "title": "获取完整价格表",
+    "intro": "留下您的联系方式，我们将通过电子邮件发送价格表和户型图。",
+    "interests": [
+      "C1 联排套房",
+      "B2 私人泳池住宅",
+      "C2 双拼套房",
+      "A1或A2独栋别墅",
+      "尚未确定"
+    ],
+    "submit": "发送价格表给我",
+    "consent": "我同意按照隐私政策所述，通过电子邮件、电话或 WhatsApp 就 Satoshi Paradise 与我联系。",
+    "success": "谢谢。我们已收到您的请求，将通过电子邮件发送价格表。",
+    "fields": {
+      "name": "姓名",
+      "email": "电子邮件",
+      "phone": "电话或 WhatsApp",
+      "country": "国家/地区",
+      "interest": "我感兴趣的户型",
+      "message": "留言（选填）"
+    },
+    "privacyLabel": "隐私政策",
+    "sending": "正在发送…",
+    "error": "出错了。请重试，或直接联系我们。",
+    "notConnected": "此表格尚未连接邮箱，因此没有发送任何内容。[TBC: where form leads should go]"
+  },
+  "footer": {
+    "disclaimer": "图片仅供示意。价格、面积和可售情况可能变动，不构成要约。签订买卖合同后，购买才具有约束力。",
+    "legal": "[TBC: developer legal name, registration number and licence]",
+    "contact": {
+      "email": "[TBC: email]",
+      "phone": "[TBC: phone]",
+      "whatsapp": "[TBC: WhatsApp number]",
+      "address": "[TBC: sales office address]"
+    }
+  },
+  "brand": {
+    "name": "Satoshi's Paradise",
+    "tagline": "高龙岛 · 柬埔寨"
+  },
+  "nav": [
+    {
+      "label": "选择住宅",
+      "href": "#plan"
+    },
+    {
+      "label": "楼层",
+      "href": "#floors"
+    },
+    {
+      "label": "项目",
+      "href": "#project"
+    },
+    {
+      "label": "住宅",
+      "href": "#residences"
+    },
+    {
+      "label": "价格",
+      "href": "#prices"
+    },
+    {
+      "label": "位置",
+      "href": "#location"
+    },
+    {
+      "label": "产权",
+      "href": "#ownership"
+    },
+    {
+      "label": "常见问题",
+      "href": "#faq"
+    }
+  ],
+  "navCta": "获取价格表",
+  "photos": {
+    "label": "图片来源",
+    "note": "图片展示的是高龙岛上的其他海滩，并非 Satoshi Paradise 项目地块。",
+    "items": [
+      {
+        "id": "koh-rong-long-beach",
+        "caption": "高龙岛长滩，距项目约9公里",
+        "alt": "高龙岛长滩的白沙与碧绿海水",
+        "author": "TomFitzhenry",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "id": "koh-rong-sok-san-bay",
+        "caption": "高龙岛 Sok San 海滩海湾，距项目约9公里",
+        "alt": "高龙岛 Sok San 海滩海湾的花岗岩巨石与清澈海水",
+        "author": "Wikirictor",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sok_San_Beach_bay_Koh_Rong.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  },
+  "ui": {
+    "menu": "菜单",
+    "navLabel": "页面导航",
+    "factsLabel": "关键数据",
+    "mapAlt": "示意图：高龙岛位于西哈努克城西北偏西方向，Satoshi Paradise 位于岛屿东海岸",
+    "mapCaption": "Satoshi Paradise 位于高龙岛东海岸，与泰国湾畔的西哈努克城隔海相望。示意图，未按比例绘制。",
+    "mapProject": "Satoshi Paradise",
+    "mapIsland": "高龙岛",
+    "mapCity": "西哈努克城",
+    "mapSea": "泰国湾",
+    "mapCountry": "柬埔寨",
+    "email": "电子邮件",
+    "phone": "电话",
+    "whatsapp": "WhatsApp",
+    "privacyTitle": "隐私政策",
+    "langName": "中文",
+    "skip": "跳到主要内容",
+    "photoBy": "摄影",
+    "photoVia": "来自维基共享资源",
+    "sep": "。"
+  },
+  "estate": {
+    "eyebrow": "总平面图",
+    "title": "选择您的住宅",
+    "lead": "开发商2026年6月16日的总平面图，共50套住宅。选择户型或单栋住宅，查看效果图、两层平面和价格。",
+    "ctaPrimary": "选择住宅",
+    "ctaSecondary": "获取价格表",
+    "chipsLabel": "户型",
+    "chipAll": "全部住宅",
+    "hint": "将鼠标移到住宅上查看户型，点击打开。",
+    "hintTouch": "点击住宅即可打开。",
+    "note": "总平面图日期为2026年6月16日，住宅轮廓据此描绘。开发商效果图仅供参考。",
+    "card": {
+      "area": "面积",
+      "beds": "卧室",
+      "baths": "卫生间",
+      "floors": "楼层",
+      "pool": "泳池",
+      "price": "价格",
+      "count": "总平面图上共有 {n} 套此户型",
+      "renders": "效果图",
+      "plan": "户型图",
+      "where": "在总平面图上的位置",
+      "enquire": "咨询此住宅",
+      "back": "返回项目全景",
+      "close": "关闭",
+      "renderLabel": "开发商效果图",
+      "prev": "上一张",
+      "next": "下一张",
+      "areaNote": "净面积取自开发商销售资料。中介价格表中的面积更大，可能包含露台。[TBC: 面积口径]",
+      "priceNote": "依据中介公布的 2026 年 11 月 27 日开发商价格表，以开发商确认为准。",
+      "exterior": "外观",
+      "ground": "一层",
+      "upper": "二层",
+      "views": "此住宅的视图",
+      "shared": "{a} 与 {b} 同属一栋建筑"
+    },
+    "types": [
+      {
+        "code": "A1",
+        "kind": "泳池别墅",
+        "body": "独栋别墅，屋旁带私人泳池。",
+        "pool": "私人泳池",
+        "beds": 3,
+        "baths": 3,
+        "floors": 2,
+        "area": 119,
+        "count": 3,
+        "areaShort": "约 119 平方米",
+        "price": "299,000 美元起",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "A2",
+        "kind": "泳池别墅",
+        "body": "L 形独栋别墅，侧面带私人泳池。",
+        "pool": "私人泳池",
+        "beds": 3,
+        "baths": 3,
+        "floors": 2,
+        "area": 122,
+        "count": 6,
+        "areaShort": "约 122 平方米",
+        "price": "299,000 美元起",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "B1",
+        "kind": "双拼住宅",
+        "body": "内部道路旁双拼住宅中的一户。",
+        "pool": "[TBC: 私人或共享泳池]",
+        "beds": 1,
+        "baths": 3,
+        "floors": 2,
+        "area": 74,
+        "count": 6,
+        "areaShort": "约 74 平方米",
+        "price": "价格请咨询",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "B2",
+        "kind": "双拼住宅",
+        "body": "内部道路旁双拼住宅中面积较小的一户。",
+        "pool": "[TBC: 私人或共享泳池]",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 56,
+        "count": 6,
+        "areaShort": "约 56 平方米",
+        "price": "219,000 美元起",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C1",
+        "kind": "共享花园套房",
+        "body": "三户一组的联排套房（C1a、C1b、C1c），围绕共享泳池和花园。",
+        "pool": "共享泳池及无边泳池",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 65,
+        "count": 18,
+        "areaShort": "约 65 平方米",
+        "price": "179,000 美元起",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C2",
+        "kind": "共享花园套房",
+        "body": "位于项目南侧的双拼套房。",
+        "pool": "共享泳池及无边泳池",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 73,
+        "count": 6,
+        "areaShort": "约 73 平方米",
+        "price": "215,000 美元起",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C3",
+        "kind": "共享休息区公寓",
+        "body": "紧邻共享休息区的公寓。",
+        "pool": "共享泳池及无边泳池",
+        "beds": 1,
+        "baths": 2,
+        "floors": 2,
+        "area": 82,
+        "count": 2,
+        "areaShort": "约 82 平方米",
+        "price": "价格请咨询",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C4",
+        "kind": "共享休息区公寓",
+        "body": "紧邻共享休息区的公寓，其中一户靠近主泳池。",
+        "pool": "共享泳池及无边泳池",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 72,
+        "count": 3,
+        "areaShort": "约 72 平方米",
+        "price": "价格请咨询",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "planAlt": "Satoshi's Paradise 总平面图：八种户型共50套住宅、共享泳池、餐厅和主泳池"
+  },
+  "inside": {
+    "eyebrow": "室内",
+    "title": "为海岛生活设计的室内",
+    "body": "石灰涂料米色墙面、带 LED 灯的木饰面、石材台面和 60×60 厘米地砖，均依据项目的室内设计说明。图片为效果图。",
+    "items": [
+      {
+        "id": "salon",
+        "alt": "客厅：米色沙发、木饰面和落地窗"
+      },
+      {
+        "id": "kitchen",
+        "alt": "厨房与餐厅，石材台面"
+      },
+      {
+        "id": "bedroom",
+        "alt": "卧室：亚麻床品与木质细节"
+      },
+      {
+        "id": "bathroom",
+        "alt": "卫生间：石材与木质饰面"
+      }
+    ]
+  },
+  "amenities": {
+    "eyebrow": "项目配套",
+    "title": "泳池、红树林与海滩",
+    "items": [
+      {
+        "id": "pool-villa",
+        "title": "带私人泳池的别墅",
+        "alt": "带私人泳池的别墅"
+      },
+      {
+        "id": "infinity",
+        "title": "共享泳池与大型无边泳池",
+        "alt": "套房之间的共享泳池"
+      },
+      {
+        "id": "boardwalk",
+        "title": "穿过红树林通往海滩的木栈道",
+        "alt": "穿过红树林的木栈道"
+      },
+      {
+        "id": "rental",
+        "title": "为业主提供的出租管理服务",
+        "alt": "项目住宅的露台"
+      }
+    ],
+    "note": "所有图片均为开发商效果图。"
+  },
+  "drone": {
+    "eyebrow": "柬埔寨 高龙岛",
+    "title": "Satoshi's Paradise",
+    "lead": "高龙岛东海岸，红树林与海滩之间，八种户型共五十套住宅。向下滚动，从海边飞向社区。",
+    "chapters": [
+      {
+        "at": 0,
+        "label": "退潮时的海滩"
+      },
+      {
+        "at": 0.17,
+        "label": "红树林"
+      },
+      {
+        "at": 0.33,
+        "label": "泻湖泳池"
+      },
+      {
+        "at": 0.5,
+        "label": "住宅"
+      }
+    ],
+    "caption": "竣工效果AI示意，基于2026年6月项目现场航拍和开发商住宅效果图生成。布局、泳池和绿化仅供示意。",
+    "scroll": "滚动",
+    "ctaPrimary": "选择住宅",
+    "ctaSecondary": "索取价目表",
+    "frameAlt": "从海滩飞越红树林到达 Satoshi's Paradise，社区以AI竣工效果图呈现"
+  },
+  "floors": {
+    "eyebrow": "逐层浏览",
+    "title": "一层一层，走进您的家",
+    "body": "开发商提供的各户型剖切效果图。向下滚动，二层会落到一层之上。",
+    "ground": "一层",
+    "upper": "二层",
+    "typesLabel": "建筑类型",
+    "note": "开发商剖切效果图。家具和装修仅为示例，室内装修可按买家选择。"
+  }
+}

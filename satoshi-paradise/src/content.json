@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "title": "Satoshi Paradise | New residences on Koh Rong island, Cambodia",
+    "description": "Satoshi Paradise is a resort of houses and villas on the east coast of Koh Rong island, Cambodia, 30 to 60 minutes by ferry from Sihanoukville. Get the price list and floor plans.",
+    "ogTitle": "Satoshi Paradise on Koh Rong island",
+    "ogDescription": "Two- and three-bedroom houses and villas from USD 179,000 on Koh Rong, an island in the Gulf of Thailand. Get the price list.",
+    "lang": "en",
+    "siteUrl": "[TBC: domain, for example https://satoshiparadise.com]",
+    "ogImage": "/img/og.jpg"
+  },
+  "hero": {
+    "eyebrow": "Koh Rong island, Cambodia",
+    "title": "Satoshi Paradise, new residences on Koh Rong island",
+    "lead": "Koh Rong is an island in the Gulf of Thailand, about 25 km off the Cambodian coast and 30 to 60 minutes by ferry from Sihanoukville.",
+    "ctaPrimary": "Get the price list",
+    "ctaSecondary": "Chat on WhatsApp",
+    "note": "Houses from USD 179,000, according to the developer price list of 27 November 2026, subject to confirmation by the developer.",
+    "sceneNote": "Illustrative 3D scene of a tropical island, not the project site."
+  },
+  "facts": [
+    {
+      "value": "8",
+      "label": "home types"
+    },
+    {
+      "value": "56 to 122 m²",
+      "label": "per home, on two floors"
+    },
+    {
+      "value": "25 km",
+      "label": "from Sihanoukville"
+    },
+    {
+      "value": "Infinity pool",
+      "label": "fitness, restaurant, concierge"
+    }
+  ],
+  "project": {
+    "eyebrow": "The project",
+    "title": "Satoshi Paradise",
+    "body": [
+      "Satoshi Paradise is a new resort of houses and villas on Koh Rong, an island in the Gulf of Thailand.",
+      "The developer's master plan of 16 June 2026 shows 50 homes on the east coast of the island [TBC: final number of homes, an agency listing gives 60], next to a mangrove forest with a path to the beach. Every home is delivered fully furnished.",
+      "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: developer name and whether the first phase has been handed over]"
+    ],
+    "points": [
+      "Two- and three-bedroom homes from 65 to 131 m²",
+      "[TBC: views]",
+      "Shared pools, private pools in some homes, a gym, a gated area and a planned restaurant and reception"
+    ]
+  },
+  "residences": {
+    "eyebrow": "Residences",
+    "title": "Eight types of home",
+    "intro": "Every home has two floors. Villas A1 and A2 have their own pools; the suites and apartments share pools and the large infinity pool. Floor plans and the place of each type on the master plan come from the developer.",
+    "types": [
+      {
+        "id": "c1",
+        "name": "C1 Suite, terraced house",
+        "area": "65.18 to 68.19 m²",
+        "body": "Two bedrooms over two floors, next to a pool shared by its cluster.",
+        "features": [
+          "2 bedrooms, 1 bathroom and a guest WC",
+          "Shared pool",
+          "From USD 179,000"
+        ]
+      },
+      {
+        "id": "b2",
+        "name": "B2, house with private pool",
+        "area": "77.40 m²",
+        "body": "Two bedrooms and a pool of its own.",
+        "features": [
+          "2 bedrooms, [TBC: bathrooms]",
+          "Private pool",
+          "From USD 219,000"
+        ]
+      },
+      {
+        "id": "c2",
+        "name": "C2 Suite, semi-detached house",
+        "area": "81.81 m²",
+        "body": "Two bedrooms over two floors and a living room with kitchen of about 28.5 m².",
+        "features": [
+          "2 bedrooms, 1 bathroom and a guest WC",
+          "Shared or private pool, depending on the house",
+          "From USD 215,000"
+        ]
+      },
+      {
+        "id": "villa",
+        "name": "Villa A1 or A2, detached",
+        "area": "125.24 to 131.14 m²",
+        "body": "Three bedrooms over two floors, with a larger living and dining area.",
+        "features": [
+          "3 bedrooms, 2 bathrooms and a guest WC",
+          "Private pool on A2",
+          "From USD 299,000"
+        ]
+      }
+    ],
+    "planNote": "[TBC: floor plan]"
+  },
+  "pricing": {
+    "eyebrow": "Prices",
+    "title": "Houses from USD 179,000",
+    "intro": "The table shows the starting price of each home type. The full price list shows every home with its number, size and price.",
+    "notes": [
+      "The price depends on the home type, its exact size and whether it has a private pool.",
+      "A deposit of USD 5,000 reserves a home. You then pay 30% within 3 days of signing, 30% at the shell and core stage, 30% at the finishing stage and 10% at handover.",
+      "On top of the price come the trust, about USD 5,630 for five years, and a transfer tax of 4% of the taxable value.",
+      "Figures on this page come from the developer price list and public listings and are subject to confirmation by the developer. Prices may change until a sale contract is signed."
+    ],
+    "cta": "Ask for the price list",
+    "tableLabel": "Price list"
+  },
+  "location": {
+    "eyebrow": "Location",
+    "title": "Koh Rong, Gulf of Thailand",
+    "body": [
+      "Koh Rong is a 78 km² island about 25 km from Sihanoukville. Its 61 km coastline includes 43 km of beaches.",
+      "The island has been part of Koh Rong city since 2019. Koh Rong Marine National Park, Cambodia's first marine national park, was created in 2018.",
+      "Satoshi Paradise stands on the east coast of the island, in Daeum Tkov village between Long Set Beach and the You & Me resort area."
+    ],
+    "distances": [
+      {
+        "place": "Sihanoukville port",
+        "time": "30 to 60 min by fast ferry"
+      },
+      {
+        "place": "Long Set Beach and ferry pier",
+        "time": "about 2.5 km, 5 to 10 min by road"
+      },
+      {
+        "place": "Koh Touch ferry piers",
+        "time": "about 5.5 km, 15 to 20 min by road"
+      },
+      {
+        "place": "Long Beach and Sok San",
+        "time": "about 9 km, 15 to 20 min by road"
+      }
+    ]
+  },
+  "ownership": {
+    "eyebrow": "Ownership",
+    "title": "How foreign buyers can own property in Cambodia",
+    "body": [
+      "Foreigners cannot own land in Cambodia directly, and a house or villa comes with its land.",
+      "At Satoshi Paradise, foreign buyers buy through a trust. A licensed Cambodian trustee holds the legal title, and the trust deed sets out your rights, including rental income, resale and inheritance.",
+      "The purchase documents are in Khmer and English, and you can sign them remotely.",
+      "This is general information, not legal advice. We recommend you use your own lawyer."
+    ],
+    "steps": [
+      {
+        "title": "Choose",
+        "body": "Pick a home from the price list."
+      },
+      {
+        "title": "Reserve",
+        "body": "Pay a USD 5,000 deposit to hold it. [TBC: how long the home is held]"
+      },
+      {
+        "title": "Sign",
+        "body": "Sign the purchase agreement and the trust deed, then pay in four stages up to handover."
+      },
+      {
+        "title": "Move in or rent out",
+        "body": "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: handover status of the first phase]"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "What buyers ask us",
+    "items": [
+      {
+        "q": "Can foreigners buy property in Cambodia?",
+        "a": "Yes. Foreigners cannot own land directly, so at Satoshi Paradise they buy through a trust with a licensed Cambodian trustee. Ask your lawyer to check the trust deed for your case."
+      },
+      {
+        "q": "How do I get to Koh Rong?",
+        "a": "Fly to Phnom Penh or Sihanoukville, then take a fast ferry from Sihanoukville. The crossing takes 30 to 60 minutes, and Long Set pier is about 2.5 km from the resort."
+      },
+      {
+        "q": "Can I pay in Bitcoin or other crypto?",
+        "a": "Prices are in US dollars. Ask us about other ways to pay and we will tell you what is possible under Cambodian rules."
+      },
+      {
+        "q": "Who is the developer?",
+        "a": "[TBC: developer name, licence and track record]"
+      },
+      {
+        "q": "When will the project be finished?",
+        "a": "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: handover status of the first phase]"
+      },
+      {
+        "q": "Can I rent out my residence?",
+        "a": "Yes. An operator lets the homes to holiday guests and keeps 35% of the rental revenue. Revenue is shared equally among homes of the same type, and you can stay in your own home up to 45 days a year."
+      },
+      {
+        "q": "What will it cost to keep the residence?",
+        "a": "[TBC: monthly management fee and utilities]"
+      },
+      {
+        "q": "How do I get the price list?",
+        "a": "Send the form below and we will email you the price list."
+      }
+    ]
+  },
+  "lead": {
+    "eyebrow": "Price list",
+    "title": "Get the full price list",
+    "intro": "Leave your details and we will email you the price list and floor plans.",
+    "interests": [
+      "C1 Suite, terraced house",
+      "B2, house with private pool",
+      "C2 Suite, semi-detached house",
+      "Villa A1 or A2",
+      "Not sure yet"
+    ],
+    "submit": "Send me the price list",
+    "consent": "I agree to be contacted about Satoshi Paradise by email, phone or WhatsApp, as described in the privacy policy.",
+    "success": "Thank you. We have your request and will email you the price list.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone or WhatsApp",
+      "country": "Country",
+      "interest": "I am interested in",
+      "message": "Message (optional)"
+    },
+    "privacyLabel": "privacy policy",
+    "sending": "Sending…",
+    "error": "Something went wrong. Please try again, or contact us directly.",
+    "notConnected": "This form is not connected to a mailbox yet, so nothing was sent. [TBC: where form leads should go]"
+  },
+  "footer": {
+    "disclaimer": "Images are for illustration only. Prices, sizes and availability may change and are not an offer. A purchase is binding only once a sale contract is signed.",
+    "legal": "[TBC: developer legal name, registration number and licence]",
+    "contact": {
+      "email": "[TBC: email]",
+      "phone": "[TBC: phone]",
+      "whatsapp": "[TBC: WhatsApp number]",
+      "address": "[TBC: sales office address]"
+    }
+  },
+  "brand": {
+    "name": "Satoshi's Paradise",
+    "tagline": "Koh Rong · Cambodia"
+  },
+  "nav": [
+    {
+      "label": "Choose a home",
+      "href": "#plan"
+    },
+    {
+      "label": "Floors",
+      "href": "#floors"
+    },
+    {
+      "label": "Project",
+      "href": "#project"
+    },
+    {
+      "label": "Residences",
+      "href": "#residences"
+    },
+    {
+      "label": "Prices",
+      "href": "#prices"
+    },
+    {
+      "label": "Location",
+      "href": "#location"
+    },
+    {
+      "label": "Ownership",
+      "href": "#ownership"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "navCta": "Get the price list",
+  "photos": {
+    "label": "Photo credits",
+    "note": "Photos show other beaches on Koh Rong, not the Satoshi Paradise site.",
+    "items": [
+      {
+        "id": "koh-rong-long-beach",
+        "caption": "Long Beach, Koh Rong, about 9 km from the project",
+        "alt": "White sand and turquoise water at Long Beach on Koh Rong island",
+        "author": "TomFitzhenry",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "id": "koh-rong-sok-san-bay",
+        "caption": "Sok San Beach bay, Koh Rong, about 9 km from the project",
+        "alt": "Granite boulders and clear water in Sok San Beach bay, Koh Rong",
+        "author": "Wikirictor",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sok_San_Beach_bay_Koh_Rong.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  },
+  "ui": {
+    "menu": "Menu",
+    "navLabel": "Sections",
+    "factsLabel": "Key figures",
+    "mapAlt": "Schematic map: Koh Rong island west-north-west of Sihanoukville, with Satoshi Paradise on its east coast",
+    "mapCaption": "Satoshi Paradise is on the east coast of Koh Rong, off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.",
+    "mapProject": "Satoshi Paradise",
+    "mapIsland": "Koh Rong",
+    "mapCity": "Sihanoukville",
+    "mapSea": "Gulf of Thailand",
+    "mapCountry": "Cambodia",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "privacyTitle": "Privacy policy",
+    "langName": "English",
+    "skip": "Skip to content",
+    "photoBy": "Photo",
+    "photoVia": "via Wikimedia Commons",
+    "sep": ". "
+  },
+  "estate": {
+    "eyebrow": "The master plan",
+    "title": "Choose your home",
+    "lead": "The developer's master plan of 16 June 2026 with all 50 homes. Pick a type or a house to see its visualisations, both floors and the price.",
+    "ctaPrimary": "Choose a home",
+    "ctaSecondary": "Get the price list",
+    "chipsLabel": "Home types",
+    "chipAll": "All homes",
+    "hint": "Point at a house to see its type. Click to open it.",
+    "hintTouch": "Tap a house to open it.",
+    "note": "Master plan of 16 June 2026. House outlines are traced from it. The developer renders are visualisations.",
+    "card": {
+      "area": "Floor area",
+      "beds": "Bedrooms",
+      "baths": "Bathrooms",
+      "floors": "Floors",
+      "pool": "Pool",
+      "price": "Price",
+      "count": "{n} homes of this type on the master plan",
+      "renders": "Visualisations",
+      "plan": "Floor plan",
+      "where": "On the master plan",
+      "enquire": "Ask about this home",
+      "back": "Back to the estate",
+      "close": "Close",
+      "renderLabel": "Developer visualisation",
+      "prev": "Previous",
+      "next": "Next",
+      "areaNote": "Net floor area from the developer's sales materials. The agency price list gives larger areas, probably with terraces. [TBC: area basis]",
+      "priceNote": "Developer price list of 27 November 2026, published by an agency, subject to confirmation by the developer.",
+      "exterior": "Exterior",
+      "ground": "Ground floor",
+      "upper": "Upper floor",
+      "views": "Views of this home",
+      "shared": "{a} and {b} share this building"
+    },
+    "types": [
+      {
+        "code": "A1",
+        "kind": "Pool villa",
+        "body": "Detached villa with its own pool beside the house.",
+        "pool": "Private pool",
+        "beds": 3,
+        "baths": 3,
+        "floors": 2,
+        "area": 119,
+        "count": 3,
+        "areaShort": "≈ 119 m²",
+        "price": "From USD 299,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "A2",
+        "kind": "Pool villa",
+        "body": "Detached L-shaped villa with a private pool along its side.",
+        "pool": "Private pool",
+        "beds": 3,
+        "baths": 3,
+        "floors": 2,
+        "area": 122,
+        "count": 6,
+        "areaShort": "≈ 122 m²",
+        "price": "From USD 299,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "B1",
+        "kind": "Twin residence",
+        "body": "One half of a pair of twin houses on the inner road.",
+        "pool": "[TBC: private or shared pool]",
+        "beds": 1,
+        "baths": 3,
+        "floors": 2,
+        "area": 74,
+        "count": 6,
+        "areaShort": "≈ 74 m²",
+        "price": "Price on request",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "B2",
+        "kind": "Twin residence",
+        "body": "The smaller half of a pair of twin houses on the inner road.",
+        "pool": "[TBC: private or shared pool]",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 56,
+        "count": 6,
+        "areaShort": "≈ 56 m²",
+        "price": "From USD 219,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C1",
+        "kind": "Suite with shared garden",
+        "body": "Terraced suites in threes (C1a, C1b, C1c) around a shared pool and garden.",
+        "pool": "Shared pool and the infinity pool",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 65,
+        "count": 18,
+        "areaShort": "≈ 65 m²",
+        "price": "From USD 179,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C2",
+        "kind": "Suite with shared garden",
+        "body": "Semi-detached suites on the south side of the estate.",
+        "pool": "Shared pools and the infinity pool",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 73,
+        "count": 6,
+        "areaShort": "≈ 73 m²",
+        "price": "From USD 215,000",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C3",
+        "kind": "Apartment with shared lounge",
+        "body": "Apartment next to a shared lounge area.",
+        "pool": "Shared pools and the infinity pool",
+        "beds": 1,
+        "baths": 2,
+        "floors": 2,
+        "area": 82,
+        "count": 2,
+        "areaShort": "≈ 82 m²",
+        "price": "Price on request",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      },
+      {
+        "code": "C4",
+        "kind": "Apartment with shared lounge",
+        "body": "Apartment next to a shared lounge area, one of them by the main pool.",
+        "pool": "Shared pools and the infinity pool",
+        "beds": 2,
+        "baths": 2,
+        "floors": 2,
+        "area": 72,
+        "count": 3,
+        "areaShort": "≈ 72 m²",
+        "price": "Price on request",
+        "images": [
+          "main",
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "planAlt": "Master plan of Satoshi's Paradise: 50 homes in eight types, the shared pools, the restaurant and the main pool"
+  },
+  "inside": {
+    "eyebrow": "Inside",
+    "title": "Interiors made for the island",
+    "body": "Lime-washed beige walls, wood panels with LED light, stone worktops and 60 by 60 cm floor tiles, as in the interior brief of the project. Images are visualisations.",
+    "items": [
+      {
+        "id": "salon",
+        "alt": "Living room with a beige sofa, wood panels and tall windows"
+      },
+      {
+        "id": "kitchen",
+        "alt": "Kitchen and dining area with a stone worktop"
+      },
+      {
+        "id": "bedroom",
+        "alt": "Bedroom with linen bedding and wood details"
+      },
+      {
+        "id": "bathroom",
+        "alt": "Bathroom with stone and wood finishes"
+      }
+    ]
+  },
+  "amenities": {
+    "eyebrow": "On the estate",
+    "title": "Pools, the mangrove and the beach",
+    "items": [
+      {
+        "id": "pool-villa",
+        "title": "Villas with private pools",
+        "alt": "A villa with its private pool"
+      },
+      {
+        "id": "infinity",
+        "title": "Shared pools and a large infinity pool",
+        "alt": "Shared pool between the suites"
+      },
+      {
+        "id": "boardwalk",
+        "title": "A boardwalk through the mangrove to the beach",
+        "alt": "Wooden boardwalk through mangrove trees"
+      },
+      {
+        "id": "rental",
+        "title": "Rental management for owners who want it",
+        "alt": "Terrace of a home on the estate"
+      }
+    ],
+    "note": "All images are developer visualisations."
+  },
+  "drone": {
+    "eyebrow": "Koh Rong island, Cambodia",
+    "title": "Satoshi's Paradise",
+    "lead": "Fifty homes in eight types between the mangrove and the beach on the east coast of Koh Rong. Scroll to fly from the sea to the estate.",
+    "chapters": [
+      {
+        "at": 0,
+        "label": "The beach at low tide"
+      },
+      {
+        "at": 0.17,
+        "label": "The mangrove"
+      },
+      {
+        "at": 0.33,
+        "label": "The lagoon pool"
+      },
+      {
+        "at": 0.5,
+        "label": "The homes"
+      }
+    ],
+    "caption": "AI visualisation of the finished estate, made from drone footage of the site (June 2026) and the developer's house renders. Layout, pools and planting are illustrative.",
+    "scroll": "Scroll",
+    "ctaPrimary": "Choose a home",
+    "ctaSecondary": "Get the price list",
+    "frameAlt": "Drone flight from the beach over the mangrove to Satoshi's Paradise, with the estate shown finished in an AI visualisation"
+  },
+  "floors": {
+    "eyebrow": "Floor by floor",
+    "title": "Step inside, one floor at a time",
+    "body": "The developer's cutaway visualisations of each type. Scroll and the upper floor settles onto the ground floor.",
+    "ground": "Ground floor",
+    "upper": "Upper floor",
+    "typesLabel": "Building type",
+    "note": "Developer cutaway visualisations. Furniture and finishes are an example: the interior is finished to the buyer's choice."
+  }
+}

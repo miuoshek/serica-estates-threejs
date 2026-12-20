@@ -1,0 +1,53 @@
+{
+  "status": "from public listings, subject to developer confirmation",
+  "source": "Developer price list of 27 November 2026, before promotions, subject to confirmation by the developer. Prices from the smallest home of each type.",
+  "currency": "USD",
+  "columns": [
+    {
+      "id": "size",
+      "label": "Size"
+    },
+    {
+      "id": "price",
+      "label": "Price from"
+    }
+  ],
+  "rowHeader": "Home type",
+  "rows": [
+    {
+      "label": "C1 Suite terraced house, 2 bedrooms, shared pool",
+      "values": {
+        "size": "65.18 to 68.19 m²",
+        "price": 179000
+      }
+    },
+    {
+      "label": "B2 house, 2 bedrooms, private pool",
+      "values": {
+        "size": "77.40 m²",
+        "price": 219000
+      }
+    },
+    {
+      "label": "C2 Suite semi-detached house, 2 bedrooms",
+      "values": {
+        "size": "81.81 m²",
+        "price": 215000
+      }
+    },
+    {
+      "label": "Villa A1, 3 bedrooms",
+      "values": {
+        "size": "125.24 m²",
+        "price": 299000
+      }
+    },
+    {
+      "label": "Villa A2, 3 bedrooms, private pool",
+      "values": {
+        "size": "131.14 m²",
+        "price": 340000
+      }
+    }
+  ]
+}
