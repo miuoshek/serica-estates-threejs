@@ -20,15 +20,22 @@ function whatsapp(c) {
   return digits ? `https://wa.me/${digits}` : '#contact';
 }
 
+// Site origin from meta.siteUrl, or '' while it is still a placeholder.
+const origin = (c) => (String(c.meta.siteUrl || '').includes('[TBC') ? '' : String(c.meta.siteUrl).replace(/\/$/, ''));
+// Keep the page out of search results while any placeholder is left.
+const hasPlaceholders = () => ['content.json', 'prices.json'].some((f) => readFileSync(join(here, 'src', f), 'utf8').includes('[TBC'));
+
 function head(c) {
   const m = c.meta;
-  return `
+  const site = origin(c);
+  const abs = (p) => (site ? site + p : p);
+  return `${hasPlaceholders() ? '\n    <meta name="robots" content="noindex" />' : ''}${site ? `\n    <link rel="canonical" href="${attr(site)}/" />\n    <meta property="og:url" content="${attr(site)}/" />` : ''}
     <title>${attr(m.title)}</title>
     <meta name="description" content="${attr(m.description)}" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${attr(m.ogTitle)}" />
     <meta property="og:description" content="${attr(m.ogDescription)}" />
-    <meta property="og:image" content="${attr(m.ogImage)}" />
+    <meta property="og:image" content="${attr(abs(m.ogImage))}" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify(load('schema.json')).replace(/</g, '\\u003c')}</script>`;
 }
@@ -323,6 +330,12 @@ export function satoshiParadise() {
           .replace('<!--sp:body-->', page.body)
           .replace('<!--sp:client-->', `<script type="application/json" id="sp-client">${JSON.stringify(page.client).replace(/</g, '\\u003c')}</script>`);
       },
+    },
+    // robots.txt always; sitemap.xml only once meta.siteUrl is a real domain.
+    generateBundle() {
+      const site = origin(load('content.json'));
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}/sitemap.xml\n` : ''}` });
+      if (site) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n</urlset>\n` });
     },
     handleHotUpdate({ file, server }) {
       if (file.includes('satoshi-paradise') && /\.(json|md)$/.test(file)) server.ws.send({ type: 'full-reload' });

@@ -1,3 +1,9 @@
+/* Self-hosted fonts (no request to Google) */
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-700.css';
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-500.css';
+
 /* Satoshi Paradise. Palette and type follow the project price list: deep palm green, sand paper,
    gold rule lines, Playfair Display for headings and Lato for text. */
 :root {

@@ -75,6 +75,12 @@ The Koh Rong photos are CC BY-SA, so each shows its author and licence under it 
 - No rental yield or return figures.
 - Ownership text is general information, not legal advice.
 
+## Search and privacy
+
+- Set `meta.siteUrl` in `src/content.json` to the real domain. The build then adds a canonical link, absolute `og:url` and `og:image`, and a `sitemap.xml`. `robots.txt` is always written.
+- While any `[TBC` is left in `content.json` or `prices.json`, the page carries `<meta name="robots" content="noindex">`, so a half-filled page stays out of Google.
+- Fonts (Lato, Playfair Display) are self-hosted from `@fontsource`, so visitors' browsers make no request to Google.
+
 ## Deploy
 
 Any static host works. On Vercel, set the project root directory to `satoshi-paradise`, the build command to `npm run build` and the output directory to `dist`.
