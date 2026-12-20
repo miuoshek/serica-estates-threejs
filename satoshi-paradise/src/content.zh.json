@@ -588,11 +588,11 @@
         "label": "住宅"
       }
     ],
-    "caption": "项目现场航拍，2026年6月。社区正在建设中。",
+    "caption": "竣工效果AI示意，基于2026年6月项目现场航拍和开发商住宅效果图生成。布局、泳池和绿化仅供示意。",
     "scroll": "滚动",
     "ctaPrimary": "选择住宅",
     "ctaSecondary": "索取价目表",
-    "frameAlt": "2026年6月航拍：从海滩飞越红树林，到达 Satoshi's Paradise 施工现场"
+    "frameAlt": "从海滩飞越红树林到达 Satoshi's Paradise，社区以AI竣工效果图呈现"
   },
   "floors": {
     "eyebrow": "逐层浏览",

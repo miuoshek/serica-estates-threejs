@@ -588,11 +588,11 @@
         "label": "The homes"
       }
     ],
-    "caption": "Drone footage of the site, June 2026. The estate is under construction.",
+    "caption": "AI visualisation of the finished estate, made from drone footage of the site (June 2026) and the developer's house renders. Layout, pools and planting are illustrative.",
     "scroll": "Scroll",
     "ctaPrimary": "Choose a home",
     "ctaSecondary": "Get the price list",
-    "frameAlt": "Drone flight from the beach over the mangrove to the Satoshi's Paradise construction site, June 2026"
+    "frameAlt": "Drone flight from the beach over the mangrove to Satoshi's Paradise, with the estate shown finished in an AI visualisation"
   },
   "floors": {
     "eyebrow": "Floor by floor",

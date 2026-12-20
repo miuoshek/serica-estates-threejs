@@ -45,7 +45,7 @@ Still missing:
 - sales office address, email, phone and WhatsApp number
 - the domain (`meta.siteUrl`) and the form endpoint
 - the final number of homes: the master plan shows 50, an agency listing says 60
-- finished photos of the estate (the drone footage of June 2026 shows it under construction, and the two beach photos are about 9 km away)
+- finished photos of the estate. The hero shows the drone footage of June 2026 with the construction part (12 to 38 s) replaced by an AI edit (Kling 4.0 Video Edit through ElevenLabs, with the A1 and C1 renders as references). The edit invents the layout, pools and planting, so the page labels it as an AI visualisation. The two beach photos are about 9 km away
 
 ## Prices
 
