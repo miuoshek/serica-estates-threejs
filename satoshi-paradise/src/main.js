@@ -37,6 +37,8 @@ const scrollToEl = (el) => { if (!el) return; if (lenis) lenis.scrollTo(el, { of
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const tbc = (v) => esc(v).replace(/\[TBC[^\]]*\]/g, (m) => `<mark class="tbc">${m}</mark>`);
 const coarse = matchMedia('(pointer: coarse)').matches;
+// images are found next to the bundle's folder, so the same build works under any path (site root, /zh/, a preview)
+const IMG = import.meta.url.replace(/[^/]*\/[^/]*$/, '') + 'img/';
 
 /* 1. The drone flight. 120 frames picked at equal steps of motion (sp-work/frames2.py), drawn on a canvas.
    The scroll sets a target frame; the ticker eases the drawn position towards it and cross-fades between
@@ -47,7 +49,7 @@ if (fly) {
   const N = +fly.dataset.count, canvas = fly.querySelector('[data-fly-canvas]'), first = fly.querySelector('[data-fly-first]');
   const amb = fly.querySelector('[data-fly-amb]'), actx = amb && innerWidth >= 900 ? amb.getContext('2d') : null;
   const ctx = canvas.getContext('2d'), bar = fly.querySelector('[data-fly-bar]'), chapters = [...fly.querySelectorAll('[data-at]')];
-  const url = (i) => `/img/drone/${String(i + 1).padStart(4, '0')}.webp`;
+  const url = (i) => `${IMG}drone/${String(i + 1).padStart(4, '0')}.webp`;
   const bmp = new Array(N), asked = new Set();
   let pos = 0, target = 0, drawn = -1, W = 0, H = 0;
   const size = () => {
@@ -111,8 +113,8 @@ const sheet = document.querySelector('[data-plan]');
 const dlg = document.querySelector('[data-home]');
 if (E && sheet && dlg) {
   const K = E.card, typeOf = (code) => E.types.find((ty) => ty.code === code);
-  const src = (code, name) => `/img/estate/${code.toLowerCase()}/${name}`;
-  const isoSrc = (code, lvl, w = 1600) => `/img/iso/${E.iso[code]}-${lvl}-${w}.webp`;
+  const src = (code, name) => `${IMG}estate/${code.toLowerCase()}/${name}`;
+  const isoSrc = (code, lvl, w = 1600) => `${IMG}iso/${E.iso[code]}-${lvl}-${w}.webp`;
   const tip = sheet.querySelector('[data-plan-tip]');
   const hint = document.querySelector('.sp-plan [data-hint]');
   if (coarse && hint) hint.textContent = hint.dataset.touch;
@@ -246,7 +248,7 @@ if (fl) {
     bl.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     stage.classList.add('is-swap');
     setTimeout(() => {
-      const set = (im, lvl) => { im.srcset = `/img/iso/${key}-${lvl}-900.webp 900w, /img/iso/${key}-${lvl}-1600.webp 1600w`; im.src = `/img/iso/${key}-${lvl}-1600.webp`; im.alt = `${b.textContent}, ${lvl ? client.floors.upper : client.floors.ground}`; };
+      const set = (im, lvl) => { im.srcset = `${IMG}iso/${key}-${lvl}-900.webp 900w, ${IMG}iso/${key}-${lvl}-1600.webp 1600w`; im.src = `${IMG}iso/${key}-${lvl}-1600.webp`; im.alt = `${b.textContent}, ${lvl ? client.floors.upper : client.floors.ground}`; };
       set(g, 0); set(u, 1);
       const cv = client.floors.crop && client.floors.crop[key];
       if (cv) cv.split(';').forEach((d) => { const [n, v] = d.split(':'); stage.style.setProperty(n, v); });

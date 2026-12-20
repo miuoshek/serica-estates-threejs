@@ -409,6 +409,7 @@ html.lenis { scroll-behavior: auto; }
 .sp-floors.is-scrub .sp-floors__stick { position: sticky; top: 0; height: 100svh; min-height: 600px; display: flex; align-items: center; padding: 76px 0 24px; overflow: hidden; }
 .sp-floors__in { display: grid; grid-template-columns: minmax(280px, 0.72fr) 1.5fr; gap: clamp(24px, 4vw, 64px); align-items: center; width: 100%; }
 .sp-floors__text .sp-body { margin-top: 18px; color: var(--ink-mute); }
+:lang(zh) .sp-floors .sp-h2 { word-break: keep-all; } /* Chinese breaks after the comma, not inside a word */
 .sp-floors .sp-chips { margin-top: 26px; }
 .sp-floors__levels { display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px; border-radius: 999px; background: var(--green); }
 .sp-floors__levels button { all: unset; cursor: pointer; padding: 10px 16px; border-radius: 999px; font: 700 12px/1 var(--sans); letter-spacing: 0.06em; color: var(--cream); transition: background-color 0.3s, color 0.3s; }
