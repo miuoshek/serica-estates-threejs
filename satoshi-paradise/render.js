@@ -106,6 +106,23 @@ function hero(c) {
   </section>`;
 }
 
+// A Koh Rong photo from content.json photos.items, with its CC BY-SA credit under it.
+function credit(ph) {
+  return `Photo: <a href="${attr(ph.source)}" rel="noopener">${t(ph.author)}</a>, <a href="${attr(ph.licenceUrl)}" rel="license noopener">${t(ph.licence)}</a>, via Wikimedia Commons`;
+}
+function photo(c, id, cls = '') {
+  const ph = c.photos.items.find((x) => x.id === id);
+  if (!ph) return '';
+  const src = (ext) => `/img/photos/${ph.id}-960.${ext} 960w, /img/photos/${ph.id}-1920.${ext} 1920w`;
+  return `<figure class="sp-photo ${cls}">
+        <picture>
+          <source type="image/webp" srcset="${src('webp')}" sizes="(max-width: 1000px) 100vw, 960px" />
+          <img src="/img/photos/${ph.id}-1920.jpg" srcset="${src('jpg')}" sizes="(max-width: 1000px) 100vw, 960px" alt="${attr(ph.alt)}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption>${t(ph.caption)}. ${credit(ph)}</figcaption>
+      </figure>`;
+}
+
 function project(c) {
   const p = c.project;
   return `
@@ -120,6 +137,7 @@ function project(c) {
         <ul class="sp-points">${p.points.map((x) => `<li>${t(x)}</li>`).join('')}</ul>
       </div>
     </div>
+    <div class="sp-wrap">${photo(c, 'koh-rong-long-beach', 'sp-photo--wide')}</div>
   </section>`;
 }
 
@@ -184,6 +202,7 @@ function location(c) {
       </div>
       <figure class="sp-map">${map()}<figcaption>Koh Rong lies off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.</figcaption></figure>
     </div>
+    <div class="sp-wrap">${photo(c, 'koh-rong-sok-san-bay', 'sp-photo--wide')}</div>
   </section>`;
 }
 
@@ -271,6 +290,7 @@ function footer(c) {
       <p class="sp-footer__addr">${t(f.contact.address)}</p>
       <p class="sp-footer__small">${t(f.disclaimer)}</p>
       <p class="sp-footer__small">${t(f.legal)}</p>
+      <p class="sp-footer__small">${t(c.photos.label)}: ${c.photos.items.map((ph) => `${t(ph.caption)}. ${credit(ph)}`).join('. ')}. ${t(c.photos.note)}</p>
     </div>
   </footer>`;
 }

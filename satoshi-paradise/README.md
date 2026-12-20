@@ -20,6 +20,7 @@ npm run preview   # serve dist/
 | `src/prices.json` | The price table |
 | `src/schema.json` | schema.org data (listing, place, FAQ) added to the page head |
 | `src/privacy.md` | Privacy policy draft, rendered at `/privacy/` |
+| `public/img/photos/` | Two Koh Rong photos from Wikimedia Commons (CC BY-SA), 960 and 1920 px, JPEG and WebP |
 | `public/img/og.jpg` | Share image (1200 x 630), a still of the hero scene |
 | `render.js` | Turns the JSON and Markdown into static HTML at build time |
 | `src/island.js` | The 3D island scene in the hero |
@@ -41,7 +42,7 @@ Facts still missing from the developer:
 - developer legal name, licence and track record
 - sales office address, email, phone and WhatsApp number
 - management fees and any rental programme
-- real photos or renders (the hero is an illustrative 3D scene, labelled as such)
+- real photos or renders of the project (the hero is an illustrative 3D scene, and the two photos show the island in general)
 
 ## Prices
 
@@ -63,6 +64,10 @@ The numbers above only show the format. With `rows` empty, the table shows place
 ## Lead form
 
 The form posts JSON (`name`, `email`, `phone`, `country`, `interest`, `message`, plus `page` and `consentAt`) to the URL in `VITE_LEAD_ENDPOINT`. Set it in `.env` or in the hosting settings, for example a Formspree, Make or CRM webhook. Without it, the form shows a "not connected" notice and sends nothing. A hidden `company` field catches bots.
+
+## Photos
+
+The Koh Rong photos are CC BY-SA, so each shows its author and licence under it and again in the footer. The credits live in `photos` in `src/content.json`. They are shown uncropped and unedited. If you crop or colour-grade one, add "modified" to its credit and release the edit under the same licence. Do not caption them as the view from the project until its location is confirmed.
 
 ## Copy rules
 

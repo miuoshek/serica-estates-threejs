@@ -248,5 +248,33 @@
       "href": "#faq"
     }
   ],
-  "navCta": "Get the price list"
+  "navCta": "Get the price list",
+  "photos": {
+    "label": "Photo credits",
+    "note": "Photos show Koh Rong island in general, not the Satoshi Paradise site.",
+    "items": [
+      {
+        "id": "koh-rong-long-beach",
+        "caption": "Long Beach, Koh Rong",
+        "alt": "White sand and turquoise water at Long Beach on Koh Rong island",
+        "author": "TomFitzhenry",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "id": "koh-rong-sok-san-bay",
+        "caption": "Sok San Beach bay, Koh Rong",
+        "alt": "Granite boulders and clear water in Sok San Beach bay, Koh Rong",
+        "author": "Wikirictor",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sok_San_Beach_bay_Koh_Rong.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  }
 }
