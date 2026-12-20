@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "title": "Satoshi Paradise | 柬埔寨高龙岛全新住宅",
+    "description": "Satoshi Paradise 是柬埔寨高龙岛东海岸的度假村项目，共60栋住宅和别墅，从西哈努克城乘渡轮约30至60分钟。获取价格表和户型图。",
+    "ogTitle": "高龙岛上的 Satoshi Paradise",
+    "ogDescription": "泰国湾高龙岛上的两居室和三居室住宅及别墅，起价179,000美元。获取价格表。",
+    "lang": "zh-Hans",
+    "siteUrl": "[TBC: domain, for example https://satoshiparadise.com]",
+    "ogImage": "/img/og.jpg"
+  },
+  "hero": {
+    "eyebrow": "柬埔寨 高龙岛",
+    "title": "Satoshi Paradise，高龙岛上的全新住宅",
+    "lead": "高龙岛位于泰国湾，距柬埔寨海岸约25公里，从西哈努克城乘渡轮约30至60分钟。",
+    "ctaPrimary": "获取价格表",
+    "ctaSecondary": "WhatsApp 咨询",
+    "note": "根据开发商2026年11月27日的价格表，住宅起价179,000美元，以开发商最终确认为准。",
+    "sceneNote": "热带岛屿的示意3D场景，并非项目实地。"
+  },
+  "facts": [
+    {
+      "value": "25公里",
+      "label": "距西哈努克城"
+    },
+    {
+      "value": "30至60分钟",
+      "label": "乘快艇"
+    },
+    {
+      "value": "43公里",
+      "label": "岛上海滩总长"
+    },
+    {
+      "value": "60",
+      "label": "栋两层住宅和别墅"
+    }
+  ],
+  "project": {
+    "eyebrow": "项目",
+    "title": "Satoshi Paradise",
+    "body": [
+      "Satoshi Paradise 是泰国湾高龙岛上的全新度假村，由住宅和别墅组成。",
+      "项目位于岛屿东海岸，共有60栋两层住宅，毗邻红树林，有小路通往海滩。每栋住宅均配齐家具交付。",
+      "首期原定于2026年12月15日交付，整个度假村原定于2027年5月完工。[TBC: developer name and whether the first phase has been handed over]"
+    ],
+    "points": [
+      "两居室和三居室住宅，面积65至131平方米",
+      "[TBC: views]",
+      "公共泳池、部分住宅配私人泳池、健身房、封闭式社区，以及规划中的餐厅和接待处"
+    ]
+  },
+  "residences": {
+    "eyebrow": "住宅",
+    "title": "两居室和三居室住宅",
+    "intro": "每栋住宅均为两层，配齐家具交付，设有小厨房，卧室和客厅装有空调。部分住宅带私人泳池，其他住宅与所在组团共用泳池。",
+    "types": [
+      {
+        "id": "c1",
+        "name": "C1 联排套房",
+        "area": "65.18至68.19平方米",
+        "body": "两层两居室，紧邻组团共用泳池。",
+        "features": [
+          "2间卧室、1间浴室和1间客用洗手间",
+          "共用泳池",
+          "起价179,000美元"
+        ]
+      },
+      {
+        "id": "b2",
+        "name": "B2 私人泳池住宅",
+        "area": "77.40平方米",
+        "body": "两居室，自带私人泳池。",
+        "features": [
+          "2间卧室，[TBC: bathrooms]",
+          "私人泳池",
+          "起价219,000美元"
+        ]
+      },
+      {
+        "id": "c2",
+        "name": "C2 双拼套房",
+        "area": "81.81平方米",
+        "body": "两层两居室，客厅连厨房面积约28.5平方米。",
+        "features": [
+          "2间卧室、1间浴室和1间客用洗手间",
+          "共用或私人泳池，视具体住宅而定",
+          "起价215,000美元"
+        ]
+      },
+      {
+        "id": "villa",
+        "name": "A1或A2独栋别墅",
+        "area": "125.24至131.14平方米",
+        "body": "两层三居室，客厅和餐厅更宽敞。",
+        "features": [
+          "3间卧室、2间浴室和1间客用洗手间",
+          "A2配私人泳池",
+          "起价299,000美元"
+        ]
+      }
+    ],
+    "planNote": "[TBC: floor plan]"
+  },
+  "pricing": {
+    "eyebrow": "价格",
+    "title": "住宅起价179,000美元",
+    "intro": "下表列出各户型的起价。完整价格表列出每套住宅的编号、面积和价格。",
+    "notes": [
+      "价格取决于户型、具体面积以及是否带私人泳池。",
+      "支付5,000美元定金即可预留住宅。之后在签约后3天内支付30%，主体结构阶段支付30%，装修阶段支付30%，交房时支付10%。",
+      "价格之外，还需支付信托费用（五年约5,630美元）以及按应税价值4%计算的转让税。",
+      "本页数据来自开发商价格表和公开房源信息，以开发商最终确认为准。签订买卖合同前，价格可能调整。"
+    ],
+    "cta": "索取价格表",
+    "tableLabel": "价格表"
+  },
+  "location": {
+    "eyebrow": "位置",
+    "title": "高龙岛，泰国湾",
+    "body": [
+      "高龙岛面积78平方公里，距西哈努克城约25公里。岛上海岸线长61公里，其中海滩43公里。",
+      "高龙岛自2019年起隶属高龙市。高龙海洋国家公园设立于2018年，是柬埔寨第一个海洋国家公园。",
+      "Satoshi Paradise 位于岛屿东海岸的 Daeum Tkov 村，介于 Long Set 海滩和 You & Me 度假区之间。"
+    ],
+    "distances": [
+      {
+        "place": "西哈努克城码头",
+        "time": "乘快艇30至60分钟"
+      },
+      {
+        "place": "Long Set 海滩及渡轮码头",
+        "time": "约2.5公里，车程5至10分钟"
+      },
+      {
+        "place": "Koh Touch 渡轮码头",
+        "time": "约5.5公里，车程15至20分钟"
+      },
+      {
+        "place": "长滩和 Sok San 海滩",
+        "time": "约9公里，车程15至20分钟"
+      }
+    ]
+  },
+  "ownership": {
+    "eyebrow": "产权",
+    "title": "外国买家如何在柬埔寨拥有房产",
+    "body": [
+      "在柬埔寨，外国人不能直接拥有土地，而住宅或别墅连同土地一起出售。",
+      "在 Satoshi Paradise，外国买家通过信托购买。持牌的柬埔寨受托人持有法定产权，信托契约列明您的权利，包括租金收入、转售和继承。",
+      "购房文件为高棉语和英语版本，可远程签署。",
+      "以上为一般信息，不构成法律意见。建议您咨询自己的律师。"
+    ],
+    "steps": [
+      {
+        "title": "选择",
+        "body": "从价格表中挑选住宅。"
+      },
+      {
+        "title": "预订",
+        "body": "支付5,000美元定金预留住宅。[TBC: how long the home is held]"
+      },
+      {
+        "title": "签约",
+        "body": "签署购房协议和信托契约，然后在交房前分四期付款。"
+      },
+      {
+        "title": "入住或出租",
+        "body": "首期原定于2026年12月15日交付，整个度假村原定于2027年5月完工。[TBC: handover status of the first phase]"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "买家常问的问题",
+    "items": [
+      {
+        "q": "外国人可以在柬埔寨买房吗？",
+        "a": "可以。外国人不能直接拥有土地，因此在 Satoshi Paradise，外国买家通过由持牌柬埔寨受托人管理的信托购买。请让您的律师根据您的情况审查信托契约。"
+      },
+      {
+        "q": "如何前往高龙岛？",
+        "a": "先飞抵金边或西哈努克城，再从西哈努克城乘快艇前往。航程约30至60分钟，Long Set 码头距度假村约2.5公里。"
+      },
+      {
+        "q": "可以用比特币或其他加密货币付款吗？",
+        "a": "价格以美元计。如需了解其他付款方式，请咨询我们，我们会说明柬埔寨法规下可行的做法。"
+      },
+      {
+        "q": "开发商是谁？",
+        "a": "[TBC: developer name, licence and track record]"
+      },
+      {
+        "q": "项目何时完工？",
+        "a": "首期原定于2026年12月15日交付，整个度假村原定于2027年5月完工。[TBC: handover status of the first phase]"
+      },
+      {
+        "q": "我可以出租我的住宅吗？",
+        "a": "可以。运营方将住宅出租给度假客人，并收取租金收入的35%。同一户型的住宅平均分配租金收入，您每年最多可在自己的住宅中居住45天。"
+      },
+      {
+        "q": "持有住宅需要哪些费用？",
+        "a": "[TBC: monthly management fee and utilities]"
+      },
+      {
+        "q": "如何获取价格表？",
+        "a": "填写下方表格，我们会通过电子邮件发送价格表。"
+      }
+    ]
+  },
+  "lead": {
+    "eyebrow": "价格表",
+    "title": "获取完整价格表",
+    "intro": "留下您的联系方式，我们将通过电子邮件发送价格表和户型图。",
+    "interests": [
+      "C1 联排套房",
+      "B2 私人泳池住宅",
+      "C2 双拼套房",
+      "A1或A2独栋别墅",
+      "尚未确定"
+    ],
+    "submit": "发送价格表给我",
+    "consent": "我同意按照隐私政策所述，通过电子邮件、电话或 WhatsApp 就 Satoshi Paradise 与我联系。",
+    "success": "谢谢。我们已收到您的请求，将通过电子邮件发送价格表。",
+    "fields": {
+      "name": "姓名",
+      "email": "电子邮件",
+      "phone": "电话或 WhatsApp",
+      "country": "国家/地区",
+      "interest": "我感兴趣的户型",
+      "message": "留言（选填）"
+    },
+    "privacyLabel": "隐私政策",
+    "sending": "正在发送…",
+    "error": "出错了。请重试，或直接联系我们。",
+    "notConnected": "此表格尚未连接邮箱，因此没有发送任何内容。[TBC: where form leads should go]"
+  },
+  "footer": {
+    "disclaimer": "图片仅供示意。价格、面积和可售情况可能变动，不构成要约。签订买卖合同后，购买才具有约束力。",
+    "legal": "[TBC: developer legal name, registration number and licence]",
+    "contact": {
+      "email": "[TBC: email]",
+      "phone": "[TBC: phone]",
+      "whatsapp": "[TBC: WhatsApp number]",
+      "address": "[TBC: sales office address]"
+    }
+  },
+  "brand": {
+    "name": "Satoshi Paradise",
+    "tagline": "高龙岛 · 柬埔寨"
+  },
+  "nav": [
+    {
+      "label": "项目",
+      "href": "#project"
+    },
+    {
+      "label": "住宅",
+      "href": "#residences"
+    },
+    {
+      "label": "价格",
+      "href": "#prices"
+    },
+    {
+      "label": "位置",
+      "href": "#location"
+    },
+    {
+      "label": "产权",
+      "href": "#ownership"
+    },
+    {
+      "label": "常见问题",
+      "href": "#faq"
+    }
+  ],
+  "navCta": "获取价格表",
+  "photos": {
+    "label": "图片来源",
+    "note": "图片展示的是高龙岛上的其他海滩，并非 Satoshi Paradise 项目地块。",
+    "items": [
+      {
+        "id": "koh-rong-long-beach",
+        "caption": "高龙岛长滩，距项目约9公里",
+        "alt": "高龙岛长滩的白沙与碧绿海水",
+        "author": "TomFitzhenry",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "id": "koh-rong-sok-san-bay",
+        "caption": "高龙岛 Sok San 海滩海湾，距项目约9公里",
+        "alt": "高龙岛 Sok San 海滩海湾的花岗岩巨石与清澈海水",
+        "author": "Wikirictor",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sok_San_Beach_bay_Koh_Rong.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  },
+  "ui": {
+    "menu": "菜单",
+    "navLabel": "页面导航",
+    "factsLabel": "关键数据",
+    "mapAlt": "示意图：高龙岛位于西哈努克城西北偏西方向，Satoshi Paradise 位于岛屿东海岸",
+    "mapCaption": "Satoshi Paradise 位于高龙岛东海岸，与泰国湾畔的西哈努克城隔海相望。示意图，未按比例绘制。",
+    "mapProject": "Satoshi Paradise",
+    "mapIsland": "高龙岛",
+    "mapCity": "西哈努克城",
+    "mapSea": "泰国湾",
+    "mapCountry": "柬埔寨",
+    "email": "电子邮件",
+    "phone": "电话",
+    "whatsapp": "WhatsApp",
+    "privacyTitle": "隐私政策",
+    "langName": "中文",
+    "skip": "跳到主要内容",
+    "photoBy": "摄影",
+    "photoVia": "来自维基共享资源",
+    "sep": "。"
+  }
+}

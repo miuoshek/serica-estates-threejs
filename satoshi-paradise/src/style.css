@@ -285,3 +285,5 @@ mark.tbc { background: #ffe58a; color: #3a2c00; font: 700 0.78em/1.5 var(--sans)
 .sp-photos .sp-photo { max-width: none; }
 @media (max-width: 720px) { .sp-photos { grid-template-columns: 1fr; gap: 0; } }
 .sp-map .pinlbl { fill: var(--gold-2); }
+.sp-nav a.sp-lang { text-transform: none; letter-spacing: 0.04em; padding-left: 18px; border-left: 1px solid var(--line-dark); }
+@media (max-width: 900px) { .sp-nav a.sp-lang { padding-left: 0; border-left: 0; } }

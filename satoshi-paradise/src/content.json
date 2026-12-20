@@ -302,5 +302,26 @@
         "height": 1440
       }
     ]
+  },
+  "ui": {
+    "menu": "Menu",
+    "navLabel": "Sections",
+    "factsLabel": "Key figures",
+    "mapAlt": "Schematic map: Koh Rong island west-north-west of Sihanoukville, with Satoshi Paradise on its east coast",
+    "mapCaption": "Satoshi Paradise is on the east coast of Koh Rong, off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.",
+    "mapProject": "Satoshi Paradise",
+    "mapIsland": "Koh Rong",
+    "mapCity": "Sihanoukville",
+    "mapSea": "Gulf of Thailand",
+    "mapCountry": "Cambodia",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "privacyTitle": "Privacy policy",
+    "langName": "English",
+    "skip": "Skip to content",
+    "photoBy": "Photo",
+    "photoVia": "via Wikimedia Commons",
+    "sep": ". "
   }
 }

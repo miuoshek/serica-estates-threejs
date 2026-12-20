@@ -17,6 +17,8 @@ export function languages() {
     .map((m) => m[1]);
 }
 const contentFor = (code) => load(code ? `content.${code}.json` : 'content.json');
+// prices.<code>.json when a language has its own labels, else the English table.
+const pricesFor = (code) => (code && existsSync(join(here, 'src', `prices.${code}.json`)) ? load(`prices.${code}.json`) : load('prices.json'));
 const pathFor = (code) => (code ? `/${code}/` : '/');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -76,6 +78,16 @@ function schema(c) {
   return s;
 }
 
+// Links to the other language versions, each in its own language.
+function switcher(code) {
+  const others = ['', ...languages()].filter((k) => k !== code);
+  if (!others.length) return '';
+  return others.map((k) => {
+    const o = contentFor(k);
+    return `<a class="sp-lang" href="${pathFor(k)}" hreflang="${attr(o.meta.lang)}" lang="${attr(o.meta.lang)}">${t(o.ui.langName)}</a>`;
+  }).join('');
+}
+
 // Small Markdown subset (headings, paragraphs, "-" lists, links) for src/privacy.md.
 function markdown(md) {
   const inline = (s) => t(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
@@ -102,13 +114,13 @@ export function renderPrivacy() {
   const md = readFileSync(join(here, 'src', 'privacy.md'), 'utf8');
   return {
     lang: c.meta.lang,
-    head: `<title>Privacy policy | ${attr(c.brand.name)}</title>\n    <meta name="robots" content="noindex" />`,
+    head: `<title>${attr(c.ui.privacyTitle)} | ${attr(c.brand.name)}</title>\n    <meta name="robots" content="noindex" />`,
     body: `<header class="sp-header is-solid"><div class="sp-wrap sp-header__in"><a class="sp-brand" href="/"><span class="sp-brand__name">${t(c.brand.name)}</span><span class="sp-brand__tag">${t(c.brand.tagline)}</span></a></div></header>
   <main class="sp-legal sp-wrap">${markdown(md)}</main>`,
   };
 }
 
-function header(c) {
+function header(c, code = '') {
   return `
   <header class="sp-header" data-header>
     <div class="sp-wrap sp-header__in">
@@ -116,11 +128,12 @@ function header(c) {
         <span class="sp-brand__name">${t(c.brand.name)}</span>
         <span class="sp-brand__tag">${t(c.brand.tagline)}</span>
       </a>
-      <nav class="sp-nav" id="sp-nav" aria-label="Sections">
+      <nav class="sp-nav" id="sp-nav" aria-label="${attr(c.ui.navLabel)}">
         ${c.nav.map((n) => `<a href="${attr(n.href)}">${t(n.label)}</a>`).join('')}
+        ${switcher(code)}
       </nav>
       <a class="sp-btn sp-btn--small" href="#contact">${t(c.navCta)}</a>
-      <button class="sp-menu" type="button" aria-expanded="false" aria-controls="sp-nav"><span class="sr-only">Menu</span><i></i><i></i></button>
+      <button class="sp-menu" type="button" aria-expanded="false" aria-controls="sp-nav"><span class="sr-only">${t(c.ui.menu)}</span><i></i><i></i></button>
     </div>
   </header>`;
 }
@@ -142,7 +155,7 @@ function hero(c) {
       <p class="sp-hero__scene">${t(h.sceneNote)}</p>
     </div>
   </section>
-  <section class="sp-facts" aria-label="Key figures">
+  <section class="sp-facts" aria-label="${attr(c.ui.factsLabel)}">
     <dl class="sp-wrap sp-facts__in">
       ${c.facts.map((f) => `<div><dt>${t(f.value)}</dt><dd>${t(f.label)}</dd></div>`).join('')}
     </dl>
@@ -150,8 +163,8 @@ function hero(c) {
 }
 
 // A Koh Rong photo from content.json photos.items, with its CC BY-SA credit under it.
-function credit(ph) {
-  return `Photo: <a href="${attr(ph.source)}" rel="noopener">${t(ph.author)}</a>, <a href="${attr(ph.licenceUrl)}" rel="license noopener">${t(ph.licence)}</a>, via Wikimedia Commons`;
+function credit(ph, u) {
+  return `${t(u.photoBy)}: <a href="${attr(ph.source)}" rel="noopener">${t(ph.author)}</a>, <a href="${attr(ph.licenceUrl)}" rel="license noopener">${t(ph.licence)}</a>${u.sep === '。' ? '，' : ', '}${t(u.photoVia)}`;
 }
 function photo(c, id, cls = '') {
   const ph = c.photos.items.find((x) => x.id === id);
@@ -162,7 +175,7 @@ function photo(c, id, cls = '') {
           <source type="image/webp" srcset="${src('webp')}" sizes="(max-width: 720px) calc(100vw - 40px), 600px" />
           <img src="/img/photos/${ph.id}-1920.jpg" srcset="${src('jpg')}" sizes="(max-width: 720px) calc(100vw - 40px), 600px" alt="${attr(ph.alt)}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" />
         </picture>
-        <figcaption>${t(ph.caption)}. ${credit(ph)}</figcaption>
+        <figcaption>${t(ph.caption)}${t(c.ui.sep)}${credit(ph, c.ui)}</figcaption>
       </figure>`;
 }
 
@@ -242,27 +255,27 @@ function location(c) {
         ${l.body.map((b) => `<p class="sp-body">${t(b)}</p>`).join('')}
         <dl class="sp-dist">${l.distances.map((d) => `<div><dt>${t(d.place)}</dt><dd>${t(d.time)}</dd></div>`).join('')}</dl>
       </div>
-      <figure class="sp-map">${map()}<figcaption>Satoshi Paradise is on the east coast of Koh Rong, off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.</figcaption></figure>
+      <figure class="sp-map">${map(c.ui)}<figcaption>${t(c.ui.mapCaption)}</figcaption></figure>
     </div>
     <div class="sp-wrap sp-photos">${photo(c, 'koh-rong-long-beach')}${photo(c, 'koh-rong-sok-san-bay')}</div>
   </section>`;
 }
 
 // Schematic map of the coast: not to scale, positions approximate.
-function map() {
-  return `<svg viewBox="0 0 400 320" role="img" aria-label="Schematic map: Koh Rong island west-north-west of Sihanoukville, with Satoshi Paradise on its east coast">
+function map(u) {
+  return `<svg viewBox="0 0 400 320" role="img" aria-label="${attr(u.mapAlt)}">
     <path class="land" d="M400 0H170c10 30 40 50 70 62 26 10 40 34 56 58 20 30 52 40 104 44Z"/>
     <g transform="translate(0 -80)">
     <path class="land" d="M118 96c18-8 34 4 30 22-3 12 10 22 6 38-5 20-22 26-30 44-8 18-26 22-36 10-12-14-2-30-8-46-6-18-4-34 10-48 8-8 16-14 28-20Z"/>
     <path class="land" d="M168 168c10-4 18 4 16 14s-10 22-20 18-8-28 4-32Z"/>
     <circle class="pin" cx="150" cy="156" r="5"/><circle class="pin-ring" cx="150" cy="156" r="12"/>
-    <text x="168" y="160" class="lbl pinlbl">Satoshi Paradise</text>
+    <text x="168" y="160" class="lbl pinlbl">${t(u.mapProject)}</text>
     </g>
     <circle class="city" cx="304" cy="110" r="4"/>
-    <text x="52" y="150" class="lbl strong">Koh Rong</text>
-    <text x="388" y="134" class="lbl" text-anchor="end">Sihanoukville</text>
-    <text x="40" y="290" class="lbl sea">Gulf of Thailand</text>
-    <text x="300" y="30" class="lbl">Cambodia</text>
+    <text x="52" y="150" class="lbl strong">${t(u.mapIsland)}</text>
+    <text x="388" y="134" class="lbl" text-anchor="end">${t(u.mapCity)}</text>
+    <text x="40" y="290" class="lbl sea">${t(u.mapSea)}</text>
+    <text x="300" y="30" class="lbl">${t(u.mapCountry)}</text>
   </svg>`;
 }
 
@@ -305,9 +318,9 @@ function lead(c) {
         <h2 class="sp-h2">${t(l.title)}</h2>
         <p class="sp-body">${t(l.intro)}</p>
         <dl class="sp-contact">
-          <div><dt>Email</dt><dd>${t(c.footer.contact.email)}</dd></div>
-          <div><dt>Phone</dt><dd>${t(c.footer.contact.phone)}</dd></div>
-          <div><dt>WhatsApp</dt><dd>${t(c.footer.contact.whatsapp)}</dd></div>
+          <div><dt>${t(c.ui.email)}</dt><dd>${t(c.footer.contact.email)}</dd></div>
+          <div><dt>${t(c.ui.phone)}</dt><dd>${t(c.footer.contact.phone)}</dd></div>
+          <div><dt>${t(c.ui.whatsapp)}</dt><dd>${t(c.footer.contact.whatsapp)}</dd></div>
         </dl>
       </div>
       <form class="sp-form" data-lead novalidate>
@@ -335,15 +348,15 @@ function footer(c) {
       <p class="sp-footer__addr">${t(f.contact.address)}</p>
       <p class="sp-footer__small">${t(f.disclaimer)}</p>
       <p class="sp-footer__small">${t(f.legal)}</p>
-      <p class="sp-footer__small">${t(c.photos.label)}: ${c.photos.items.map((ph) => `${t(ph.caption)}. ${credit(ph)}`).join('. ')}. ${t(c.photos.note)}</p>
+      <p class="sp-footer__small">${t(c.photos.label)}: ${c.photos.items.map((ph) => `${t(ph.caption)}${t(c.ui.sep)}${credit(ph, c.ui)}`).join(t(c.ui.sep))}${t(c.ui.sep)}${t(c.photos.note)}</p>
     </div>
   </footer>`;
 }
 
 export function renderPage(code = '') {
   const c = contentFor(code);
-  const prices = load('prices.json');
-  const body = [header(c), '<main>', hero(c), project(c), residences(c), pricing(c, prices), location(c), ownership(c), faq(c), lead(c), '</main>', footer(c)].join('\n');
+  const prices = pricesFor(code);
+  const body = [`<a class="sp-skip" href="#project">${t(c.ui.skip)}</a>`, header(c, code), '<main>', hero(c), project(c), residences(c), pricing(c, prices), location(c), ownership(c), faq(c), lead(c), '</main>', footer(c)].join('\n');
   // Strings the browser script needs, kept small on purpose.
   const client = { lead: { sending: c.lead.sending, success: c.lead.success, error: c.lead.error, notConnected: c.lead.notConnected } };
   return { lang: c.meta.lang, head: head(c, code), body, client };

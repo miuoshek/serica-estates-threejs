@@ -33,8 +33,8 @@ We use your contact details because you gave consent on the form. You can withdr
 
 We share your data only with companies that help us run the website and talk to you:
 
-- website hosting: [TBC: for example Vercel]
-- form and email delivery: [TBC]
+- website hosting and the form function: Vercel Inc.
+- email delivery of form requests: Resend
 - customer records: [TBC: CRM]
 - sales agents working for us: [TBC: names or "none"]
 
@@ -42,7 +42,7 @@ We do not sell your data.
 
 ## Where it is stored
 
-Your data may be stored and processed outside your country, including in Cambodia and [TBC: hosting regions]. If you live in the European Union, we protect transfers with [TBC: for example standard contractual clauses].
+Your data may be stored and processed outside your country, including in Cambodia and the USA. Resend keeps account data, email metadata and logs in the USA. If you live in the European Union, transfers are covered by the providers' standard contractual clauses. [TBC: confirm in the Vercel and Resend data processing agreements]
 
 ## How long we keep it
 

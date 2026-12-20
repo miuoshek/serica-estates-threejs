@@ -28,11 +28,12 @@ if (islandCanvas) {
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 300);
 }
 
-/* Lead form. Set VITE_LEAD_ENDPOINT to a URL that accepts a JSON POST (Formspree, a Supabase
-   edge function, a CRM webhook). Without it the form says plainly that nothing was sent. */
+/* Lead form. It posts JSON to api/lead.js (Vercel function, emails through Resend), or to
+   VITE_LEAD_ENDPOINT when set. Until the function has its Resend settings, or where there is
+   no function (local preview), the form says plainly that nothing was sent. */
 const form = document.querySelector('[data-lead]');
 const status = form.querySelector('[data-status]');
-const endpoint = import.meta.env.VITE_LEAD_ENDPOINT || '';
+const endpoint = import.meta.env.VITE_LEAD_ENDPOINT || '/api/lead';
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   status.className = 'sp-form__status';
@@ -42,13 +43,17 @@ form.addEventListener('submit', async (e) => {
   if (data.company) return; // honeypot: bots fill the hidden field
   delete data.company;
   Object.assign(data, { page: location.href, consentAt: new Date().toISOString() });
-  if (!endpoint) { status.textContent = client.lead?.notConnected || 'Form not connected.'; status.classList.add('is-warn'); return; }
   const button = form.querySelector('button[type="submit"]');
   const label = button.textContent;
   button.disabled = true;
   button.textContent = client.lead?.sending || 'Sending…';
   try {
     const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    if ([404, 405, 503].includes(res.status)) {
+      status.textContent = client.lead?.notConnected || 'Form not connected.';
+      status.classList.add('is-warn');
+      return;
+    }
     if (!res.ok) throw new Error(String(res.status));
     form.reset();
     status.textContent = client.lead?.success || 'Thank you.';

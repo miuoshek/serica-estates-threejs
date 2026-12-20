@@ -62,11 +62,18 @@ The numbers above only show the format. With `rows` empty, the table shows place
 
 ## Lead form
 
-The form posts JSON (`name`, `email`, `phone`, `country`, `interest`, `message`, plus `page` and `consentAt`) to the URL in `VITE_LEAD_ENDPOINT`. Set it in `.env` or in the hosting settings, for example a Formspree, Make or CRM webhook. Without it, the form shows a "not connected" notice and sends nothing. A hidden `company` field catches bots.
+The form posts JSON (`name`, `email`, `phone`, `country`, `interest`, `message`, `consent`, plus `page` and `consentAt`) to `/api/lead`, the Vercel function in `api/lead.js`. The function emails each lead through Resend, with `reply_to` set to the visitor, so a reply goes straight to them. It accepts only JSON from the site's own origin, checks name, email and consent, caps field lengths, and silently drops requests that fill the hidden `company` field.
 
-## Photos
+Set these in the Vercel project:
 
-The Koh Rong photos are CC BY-SA, so each shows its author and licence under it and again in the footer. The credits live in `photos` in `src/content.json`. They are shown uncropped and unedited. If you crop or colour-grade one, add "modified" to its credit and release the edit under the same licence. They show Long Beach and Sok San, about 9 km from the project. Never caption them as the view from the project.
+| Setting | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key with sending access only (secret, never in the repo or a chat) |
+| `LEAD_TO_EMAIL` | Inbox that gets the leads (comma-separated for several) |
+| `LEAD_FROM_EMAIL` | Sender on the verified Resend domain, for example `Satoshi Paradise <leads@your-domain>` |
+| `ALLOWED_ORIGINS` | Optional: extra origins allowed to post, comma-separated |
+
+Until these are set, the function answers 503 and the form shows the "not connected" notice. Without a function (local `npm run preview`), it shows the same notice. To post somewhere else, set `VITE_LEAD_ENDPOINT` at build time.
 
 ## Copy rules
 
@@ -80,14 +87,17 @@ The Koh Rong photos are CC BY-SA, so each shows its author and licence under it 
 - While any `[TBC` is left in `content.json` or `prices.json`, the page carries `<meta name="robots" content="noindex">`, so a half-filled page stays out of Google.
 - Fonts (Lato, Playfair Display) are self-hosted from `@fontsource`, so visitors' browsers make no request to Google.
 
-## More languages
+## Languages
 
-English (`src/content.json`) is the default at `/`. To add a language, for example Chinese:
+English (`src/content.json`) is the default at `/`. Simplified Chinese is at `/zh/` (`src/content.zh.json`, `src/prices.zh.json`, `zh/index.html`). The Chinese copy is a machine-quality draft: have a native speaker check it before launch. The privacy policy is English only.
 
-1. Add `src/content.zh.json` with the same keys and `meta.lang` set to `zh-Hans`.
-2. Copy `index.html` to `zh/index.html`.
+Every visible string, including menu, map labels and aria-labels, lives in the content file. Fixed interface strings are under `ui`. To add another language with code `xx`:
 
-The build then renders `/zh/` with `<html lang="zh-Hans">`. Once `meta.siteUrl` is set, it also adds the page to `sitemap.xml` and writes hreflang links between the versions, with `x-default` on English. `:lang(zh)` in `style.css` falls back to PingFang SC, Noto Sans SC or Microsoft YaHei for Chinese text. A language switcher in the header is not built yet.
+1. Add `src/content.xx.json` with the same keys and `meta.lang` set (for example `km`), plus `ui.langName` in that language.
+2. Optional: add `src/prices.xx.json` for translated table labels. Without it the English table is used.
+3. Copy `index.html` to `xx/index.html`.
+
+The build then renders `/xx/` with its own `<html lang>`, and adds it to the language links in the header. Once `meta.siteUrl` is set, it also writes hreflang links (with `x-default` on English) and sitemap entries.
 
 ## Deploy
 
