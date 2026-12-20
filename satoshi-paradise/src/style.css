@@ -95,7 +95,7 @@ mark.tbc { background: #ffe58a; color: #3a2c00; font: 700 0.78em/1.5 var(--sans)
 .sp-hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
 .has-island .sp-hero__canvas { opacity: 1; }
 .sp-hero__scene { position: absolute; right: var(--gutter, 24px); bottom: 16px; z-index: 1; font-size: 11px; color: var(--cream-mute); max-width: 32ch; text-align: right; }
-.sp-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 32, 26, 0.55) 0%, rgba(23, 32, 26, 0) 22%, rgba(23, 32, 26, 0) 38%, rgba(23, 32, 26, 0.86) 76%, var(--green) 100%), linear-gradient(90deg, rgba(23, 32, 26, 0.6) 0%, rgba(23, 32, 26, 0) 60%); }
+.sp-hero::after { content: ""; position: absolute; inset: 0; }
 .sp-hero__in { position: relative; z-index: 1; padding-top: 140px; padding-bottom: clamp(48px, 8vw, 88px); }
 .sp-hero .sp-eyebrow { color: var(--gold-2); }
 .sp-hero__title { font: 400 clamp(42px, 7vw, 100px)/1.02 var(--serif); letter-spacing: -0.015em; max-width: 14ch; text-wrap: balance; }
@@ -264,3 +264,20 @@ mark.tbc { background: #ffe58a; color: #3a2c00; font: 700 0.78em/1.5 var(--sans)
 
 /* Chinese: Lato and Playfair have no CJK glyphs */
 :lang(zh) { --serif: 'Playfair Display', 'Songti SC', 'Noto Serif SC', 'SimSun', serif; --sans: Lato, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; }
+
+/* Hero and header text contrast over the 3D scene (measured: every text passes WCAG AA) */
+.sp-hero::after {
+  background:
+    linear-gradient(180deg, rgba(23, 32, 26, 0.72) 0%, rgba(23, 32, 26, 0.42) 16%, rgba(23, 32, 26, 0.42) 42%, rgba(23, 32, 26, 0.86) 76%, var(--green) 100%),
+    linear-gradient(90deg, rgba(23, 32, 26, 0.62) 0%, rgba(23, 32, 26, 0.34) 52%, rgba(23, 32, 26, 0) 82%);
+}
+@media (max-width: 720px) {
+  .sp-hero::after {
+    background:
+      linear-gradient(180deg, rgba(23, 32, 26, 0.72) 0%, rgba(23, 32, 26, 0.5) 16%, rgba(23, 32, 26, 0.5) 46%, rgba(23, 32, 26, 0.88) 72%, var(--green) 100%),
+      linear-gradient(90deg, rgba(23, 32, 26, 0.62) 0%, rgba(23, 32, 26, 0.34) 52%, rgba(23, 32, 26, 0) 82%);
+  }
+}
+.sp-hero .sp-eyebrow { color: var(--cream); }
+.sp-nav a { color: var(--cream); }
+.sp-brand__tag { color: var(--cream); }

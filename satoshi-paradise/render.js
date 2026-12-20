@@ -100,7 +100,7 @@ function header(c) {
   return `
   <header class="sp-header" data-header>
     <div class="sp-wrap sp-header__in">
-      <a class="sp-brand" href="#top" aria-label="${attr(c.brand.name)}, back to top">
+      <a class="sp-brand" href="#top">
         <span class="sp-brand__name">${t(c.brand.name)}</span>
         <span class="sp-brand__tag">${t(c.brand.tagline)}</span>
       </a>
@@ -147,8 +147,8 @@ function photo(c, id, cls = '') {
   const src = (ext) => `/img/photos/${ph.id}-960.${ext} 960w, /img/photos/${ph.id}-1920.${ext} 1920w`;
   return `<figure class="sp-photo ${cls}">
         <picture>
-          <source type="image/webp" srcset="${src('webp')}" sizes="(max-width: 1000px) 100vw, 960px" />
-          <img src="/img/photos/${ph.id}-1920.jpg" srcset="${src('jpg')}" sizes="(max-width: 1000px) 100vw, 960px" alt="${attr(ph.alt)}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" />
+          <source type="image/webp" srcset="${src('webp')}" sizes="(max-width: 1000px) calc(100vw - 40px), 960px" />
+          <img src="/img/photos/${ph.id}-1920.jpg" srcset="${src('jpg')}" sizes="(max-width: 1000px) calc(100vw - 40px), 960px" alt="${attr(ph.alt)}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" />
         </picture>
         <figcaption>${t(ph.caption)}. ${credit(ph)}</figcaption>
       </figure>`;
