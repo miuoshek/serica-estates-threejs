@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "Satoshi Paradise | New residences on Koh Rong island, Cambodia",
-    "description": "Satoshi Paradise is a new residential project on Koh Rong island, Cambodia, 30 to 45 minutes by ferry from Sihanoukville. Get the price list and floor plans.",
+    "description": "Satoshi Paradise is a resort of 60 houses and villas on the east coast of Koh Rong island, Cambodia, 30 to 60 minutes by ferry from Sihanoukville. Get the price list and floor plans.",
     "ogTitle": "Satoshi Paradise on Koh Rong island",
-    "ogDescription": "New residences on Koh Rong, an island in the Gulf of Thailand with 43 km of beaches. Get the price list.",
+    "ogDescription": "Two- and three-bedroom houses and villas from USD 179,000 on Koh Rong, an island in the Gulf of Thailand. Get the price list.",
     "lang": "en",
     "siteUrl": "[TBC: domain, for example https://satoshiparadise.com]",
     "ogImage": "/img/og.jpg"
@@ -11,10 +11,10 @@
   "hero": {
     "eyebrow": "Koh Rong island, Cambodia",
     "title": "Satoshi Paradise, new residences on Koh Rong island",
-    "lead": "Koh Rong is an island in the Gulf of Thailand, about 25 km off the Cambodian coast and 30 to 45 minutes by ferry from Sihanoukville.",
+    "lead": "Koh Rong is an island in the Gulf of Thailand, about 25 km off the Cambodian coast and 30 to 60 minutes by ferry from Sihanoukville.",
     "ctaPrimary": "Get the price list",
     "ctaSecondary": "Chat on WhatsApp",
-    "note": "[TBC: starting price and currency]",
+    "note": "Houses from USD 179,000, according to the developer price list of 27 November 2026, subject to confirmation by the developer.",
     "sceneNote": "Illustrative 3D scene of a tropical island, not the project site."
   },
   "facts": [
@@ -23,7 +23,7 @@
       "label": "from Sihanoukville"
     },
     {
-      "value": "30 to 45 min",
+      "value": "30 to 60 min",
       "label": "by fast ferry"
     },
     {
@@ -31,49 +31,71 @@
       "label": "of beaches on the island"
     },
     {
-      "value": "[TBC: number]",
-      "label": "[TBC: units, for example apartments or villas]"
+      "value": "60",
+      "label": "two-storey houses and villas"
     }
   ],
   "project": {
     "eyebrow": "The project",
     "title": "Satoshi Paradise",
     "body": [
-      "Satoshi Paradise is a new residential project on Koh Rong, an island in the Gulf of Thailand.",
-      "[TBC: project type, for example condominium or villas, and number of units]",
-      "[TBC: developer name, completion date and current construction stage]"
+      "Satoshi Paradise is a new resort of houses and villas on Koh Rong, an island in the Gulf of Thailand.",
+      "It has 60 two-storey homes on the east coast of the island, next to a mangrove forest with a path to the beach. Every home is delivered fully furnished.",
+      "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: developer name and whether the first phase has been handed over]"
     ],
     "points": [
-      "[TBC: layouts and sizes]",
+      "Two- and three-bedroom homes from 65 to 131 m²",
       "[TBC: views]",
-      "[TBC: building amenities]"
+      "Shared pools, private pools in some homes, a gym, a gated area and a planned restaurant and reception"
     ]
   },
   "residences": {
     "eyebrow": "Residences",
-    "title": "[TBC: residences heading]",
-    "intro": "[TBC: residence types, sizes and views]",
+    "title": "Two- and three-bedroom homes",
+    "intro": "Every home has two floors and comes fully furnished, with a kitchenette and air conditioning in the bedrooms and living room. Some homes have a private pool, and the others share a pool with their cluster.",
     "types": [
       {
-        "id": "deluxe",
-        "name": "[TBC: first residence type]",
-        "area": "[TBC: size in m²]",
-        "body": "[TBC: who it suits]",
+        "id": "c1",
+        "name": "C1 Suite, terraced house",
+        "area": "65.18 to 68.19 m²",
+        "body": "Two bedrooms over two floors, next to a pool shared by its cluster.",
         "features": [
-          "[TBC: bedrooms and bathrooms]",
-          "[TBC: view]",
-          "[TBC: balcony and finish level]"
+          "2 bedrooms, 1 bathroom and a guest WC",
+          "Shared pool",
+          "From USD 179,000"
         ]
       },
       {
-        "id": "suite",
-        "name": "[TBC: second residence type]",
-        "area": "[TBC: size in m²]",
-        "body": "[TBC: who it suits]",
+        "id": "b2",
+        "name": "B2, house with private pool",
+        "area": "77.40 m²",
+        "body": "Two bedrooms and a pool of its own.",
         "features": [
-          "[TBC: bedrooms and bathrooms]",
-          "[TBC: view]",
-          "[TBC: balcony and finish level]"
+          "2 bedrooms, [TBC: bathrooms]",
+          "Private pool",
+          "From USD 219,000"
+        ]
+      },
+      {
+        "id": "c2",
+        "name": "C2 Suite, semi-detached house",
+        "area": "81.81 m²",
+        "body": "Two bedrooms over two floors and a living room with kitchen of about 28.5 m².",
+        "features": [
+          "2 bedrooms, 1 bathroom and a guest WC",
+          "Shared or private pool, depending on the house",
+          "From USD 215,000"
+        ]
+      },
+      {
+        "id": "villa",
+        "name": "Villa A1 or A2, detached",
+        "area": "125.24 to 131.14 m²",
+        "body": "Three bedrooms over two floors, with a larger living and dining area.",
+        "features": [
+          "3 bedrooms, 2 bathrooms and a guest WC",
+          "Private pool on A2",
+          "From USD 299,000"
         ]
       }
     ],
@@ -81,12 +103,13 @@
   },
   "pricing": {
     "eyebrow": "Prices",
-    "title": "[TBC: starting price]",
-    "intro": "The full price list shows every residence with its size, view and price.",
+    "title": "Houses from USD 179,000",
+    "intro": "The table shows the starting price of each home type. The full price list shows every home with its number, size and price.",
     "notes": [
-      "[TBC: how price depends on floor, view or plot]",
-      "[TBC: deposit and payment plan]",
-      "Prices may change until a sale contract is signed."
+      "The price depends on the home type, its exact size and whether it has a private pool.",
+      "A deposit of USD 5,000 reserves a home. You then pay 30% within 3 days of signing, 30% at the shell and core stage, 30% at the finishing stage and 10% at handover.",
+      "On top of the price come the trust, about USD 5,630 for five years, and a transfer tax of 4% of the taxable value.",
+      "Figures on this page come from the developer price list and public listings and are subject to confirmation by the developer. Prices may change until a sale contract is signed."
     ],
     "cta": "Ask for the price list",
     "tableLabel": "Price list"
@@ -97,24 +120,24 @@
     "body": [
       "Koh Rong is a 78 km² island about 25 km from Sihanoukville. Its 61 km coastline includes 43 km of beaches.",
       "The island has been part of Koh Rong city since 2019. Koh Rong Marine National Park, Cambodia's first marine national park, was created in 2018.",
-      "[TBC: where the project stands on the island and the nearest beach]"
+      "Satoshi Paradise stands on the east coast of the island, in Daeum Tkov village between Long Set Beach and the You & Me resort area."
     ],
     "distances": [
       {
         "place": "Sihanoukville port",
-        "time": "30 to 45 min by fast ferry"
+        "time": "30 to 60 min by fast ferry"
       },
       {
-        "place": "Sihanoukville International Airport",
-        "time": "[TBC: travel time to the port]"
+        "place": "Long Set Beach and ferry pier",
+        "time": "about 2.5 km, 5 to 10 min by road"
       },
       {
-        "place": "Phnom Penh, Techo International Airport",
-        "time": "[TBC: travel time to Sihanoukville]"
+        "place": "Koh Touch ferry piers",
+        "time": "about 5.5 km, 15 to 20 min by road"
       },
       {
-        "place": "[TBC: nearest beach]",
-        "time": "[TBC: walking time]"
+        "place": "Long Beach and Sok San",
+        "time": "about 9 km, 15 to 20 min by road"
       }
     ]
   },
@@ -122,27 +145,27 @@
     "eyebrow": "Ownership",
     "title": "How foreign buyers can own property in Cambodia",
     "body": [
-      "Foreigners can own an apartment under strata title. The apartment must be above the ground floor, and foreigners together can hold up to 70% of the private floor area of a building. Strata title does not include the land.",
-      "Foreigners cannot own land directly. For villas and land, a registered long-term lease of 15 to 50 years, which can be renewed, is one legal route.",
-      "[TBC: which form of ownership applies to Satoshi Paradise]",
+      "Foreigners cannot own land in Cambodia directly, and a house or villa comes with its land.",
+      "At Satoshi Paradise, foreign buyers buy through a trust. A licensed Cambodian trustee holds the legal title, and the trust deed sets out your rights, including rental income, resale and inheritance.",
+      "The purchase documents are in Khmer and English, and you can sign them remotely.",
       "This is general information, not legal advice. We recommend you use your own lawyer."
     ],
     "steps": [
       {
         "title": "Choose",
-        "body": "Pick a residence from the price list."
+        "body": "Pick a home from the price list."
       },
       {
         "title": "Reserve",
-        "body": "[TBC: reservation deposit and how long the residence is held]"
+        "body": "Pay a USD 5,000 deposit to hold it. [TBC: how long the home is held]"
       },
       {
         "title": "Sign",
-        "body": "[TBC: sale contract and payment plan]"
+        "body": "Sign the purchase agreement and the trust deed, then pay in four stages up to handover."
       },
       {
-        "title": "Receive your title",
-        "body": "[TBC: handover date and when the title or lease is registered]"
+        "title": "Move in or rent out",
+        "body": "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: handover status of the first phase]"
       }
     ]
   },
@@ -152,15 +175,15 @@
     "items": [
       {
         "q": "Can foreigners buy property in Cambodia?",
-        "a": "Yes, with limits. Foreigners can own an apartment above the ground floor under strata title, up to 70% of the private floor area of a building. Land and villas can be held through a registered long-term lease. Ask your lawyer to confirm the details for your case."
+        "a": "Yes. Foreigners cannot own land directly, so at Satoshi Paradise they buy through a trust with a licensed Cambodian trustee. Ask your lawyer to check the trust deed for your case."
       },
       {
         "q": "How do I get to Koh Rong?",
-        "a": "Fly to Phnom Penh or Sihanoukville, then take a fast ferry from Sihanoukville. The crossing takes about 30 to 45 minutes and boats run every day."
+        "a": "Fly to Phnom Penh or Sihanoukville, then take a fast ferry from Sihanoukville. The crossing takes 30 to 60 minutes, and Long Set pier is about 2.5 km from the resort."
       },
       {
         "q": "Can I pay in Bitcoin or other crypto?",
-        "a": "Payments are in US dollars by bank transfer. Ask us about other options and we will tell you what is possible under Cambodian rules."
+        "a": "Prices are in US dollars. Ask us about other ways to pay and we will tell you what is possible under Cambodian rules."
       },
       {
         "q": "Who is the developer?",
@@ -168,11 +191,11 @@
       },
       {
         "q": "When will the project be finished?",
-        "a": "[TBC: completion date]"
+        "a": "The first phase was scheduled for 15 December 2026 and the whole resort for May 2027. [TBC: handover status of the first phase]"
       },
       {
         "q": "Can I rent out my residence?",
-        "a": "[TBC: rental programme and management company]"
+        "a": "Yes. An operator lets the homes to holiday guests and keeps 35% of the rental revenue. Revenue is shared equally among homes of the same type, and you can stay in your own home up to 45 days a year."
       },
       {
         "q": "What will it cost to keep the residence?",
@@ -189,8 +212,10 @@
     "title": "Get the full price list",
     "intro": "Leave your details and we will email you the price list and floor plans.",
     "interests": [
-      "[TBC: first residence type]",
-      "[TBC: second residence type]",
+      "C1 Suite, terraced house",
+      "B2, house with private pool",
+      "C2 Suite, semi-detached house",
+      "Villa A1 or A2",
       "Not sure yet"
     ],
     "submit": "Send me the price list",
@@ -252,11 +277,11 @@
   "navCta": "Get the price list",
   "photos": {
     "label": "Photo credits",
-    "note": "Photos show Koh Rong island in general, not the Satoshi Paradise site.",
+    "note": "Photos show other beaches on Koh Rong, not the Satoshi Paradise site.",
     "items": [
       {
         "id": "koh-rong-long-beach",
-        "caption": "Long Beach, Koh Rong",
+        "caption": "Long Beach, Koh Rong, about 9 km from the project",
         "alt": "White sand and turquoise water at Long Beach on Koh Rong island",
         "author": "TomFitzhenry",
         "licence": "CC BY-SA 4.0",
@@ -267,7 +292,7 @@
       },
       {
         "id": "koh-rong-sok-san-bay",
-        "caption": "Sok San Beach bay, Koh Rong",
+        "caption": "Sok San Beach bay, Koh Rong, about 9 km from the project",
         "alt": "Granite boulders and clear water in Sok San Beach bay, Koh Rong",
         "author": "Wikirictor",
         "licence": "CC BY-SA 3.0",

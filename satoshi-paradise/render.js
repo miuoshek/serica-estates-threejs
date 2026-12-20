@@ -48,7 +48,7 @@ function head(c, code = '') {
     <meta property="og:description" content="${attr(m.ogDescription)}" />
     <meta property="og:image" content="${attr(abs(m.ogImage))}" />
     <meta name="twitter:card" content="summary_large_image" />${alternates(c, code)}
-    <script type="application/ld+json">${JSON.stringify(load('schema.json')).replace(/</g, '\\u003c')}</script>`;
+    <script type="application/ld+json">${JSON.stringify(schema(c)).replace(/</g, '\\u003c')}</script>`;
 }
 
 // hreflang links between the language versions, with x-default on English.
@@ -62,6 +62,18 @@ function alternates(c, code) {
   const rows = [`<link rel="alternate" hreflang="${attr(en.meta.lang)}" href="${attr(href(''))}" />`, `<link rel="alternate" hreflang="x-default" href="${attr(href(''))}" />`];
   for (const k of langs) rows.push(`<link rel="alternate" hreflang="${attr(contentFor(k).meta.lang)}" href="${attr(href(k))}" />`);
   return rows.map((x) => `\n    ${x}`).join('');
+}
+
+// schema.json, with the FAQ rebuilt from the visible FAQ (answers still marked [TBC] are left out).
+function schema(c) {
+  const s = load('schema.json');
+  const faq = s['@graph'].find((n) => n['@type'] === 'FAQPage');
+  if (faq) {
+    faq.mainEntity = c.faq.items
+      .filter((i) => !/\[TBC/.test(i.q + i.a))
+      .map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } }));
+  }
+  return s;
 }
 
 // Small Markdown subset (headings, paragraphs, "-" lists, links) for src/privacy.md.
@@ -147,8 +159,8 @@ function photo(c, id, cls = '') {
   const src = (ext) => `/img/photos/${ph.id}-960.${ext} 960w, /img/photos/${ph.id}-1920.${ext} 1920w`;
   return `<figure class="sp-photo ${cls}">
         <picture>
-          <source type="image/webp" srcset="${src('webp')}" sizes="(max-width: 1000px) calc(100vw - 40px), 960px" />
-          <img src="/img/photos/${ph.id}-1920.jpg" srcset="${src('jpg')}" sizes="(max-width: 1000px) calc(100vw - 40px), 960px" alt="${attr(ph.alt)}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" />
+          <source type="image/webp" srcset="${src('webp')}" sizes="(max-width: 720px) calc(100vw - 40px), 600px" />
+          <img src="/img/photos/${ph.id}-1920.jpg" srcset="${src('jpg')}" sizes="(max-width: 720px) calc(100vw - 40px), 600px" alt="${attr(ph.alt)}" width="${ph.width}" height="${ph.height}" loading="lazy" decoding="async" />
         </picture>
         <figcaption>${t(ph.caption)}. ${credit(ph)}</figcaption>
       </figure>`;
@@ -168,7 +180,6 @@ function project(c) {
         <ul class="sp-points">${p.points.map((x) => `<li>${t(x)}</li>`).join('')}</ul>
       </div>
     </div>
-    <div class="sp-wrap">${photo(c, 'koh-rong-long-beach', 'sp-photo--wide')}</div>
   </section>`;
 }
 
@@ -231,19 +242,21 @@ function location(c) {
         ${l.body.map((b) => `<p class="sp-body">${t(b)}</p>`).join('')}
         <dl class="sp-dist">${l.distances.map((d) => `<div><dt>${t(d.place)}</dt><dd>${t(d.time)}</dd></div>`).join('')}</dl>
       </div>
-      <figure class="sp-map">${map()}<figcaption>Koh Rong lies off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.</figcaption></figure>
+      <figure class="sp-map">${map()}<figcaption>Satoshi Paradise is on the east coast of Koh Rong, off Sihanoukville in the Gulf of Thailand. Schematic map, not to scale.</figcaption></figure>
     </div>
-    <div class="sp-wrap">${photo(c, 'koh-rong-sok-san-bay', 'sp-photo--wide')}</div>
+    <div class="sp-wrap sp-photos">${photo(c, 'koh-rong-long-beach')}${photo(c, 'koh-rong-sok-san-bay')}</div>
   </section>`;
 }
 
 // Schematic map of the coast: not to scale, positions approximate.
 function map() {
-  return `<svg viewBox="0 0 400 320" role="img" aria-label="Schematic map: Koh Rong island west-north-west of Sihanoukville">
+  return `<svg viewBox="0 0 400 320" role="img" aria-label="Schematic map: Koh Rong island west-north-west of Sihanoukville, with Satoshi Paradise on its east coast">
     <path class="land" d="M400 0H170c10 30 40 50 70 62 26 10 40 34 56 58 20 30 52 40 104 44Z"/>
     <g transform="translate(0 -80)">
     <path class="land" d="M118 96c18-8 34 4 30 22-3 12 10 22 6 38-5 20-22 26-30 44-8 18-26 22-36 10-12-14-2-30-8-46-6-18-4-34 10-48 8-8 16-14 28-20Z"/>
     <path class="land" d="M168 168c10-4 18 4 16 14s-10 22-20 18-8-28 4-32Z"/>
+    <circle class="pin" cx="150" cy="156" r="5"/><circle class="pin-ring" cx="150" cy="156" r="12"/>
+    <text x="168" y="160" class="lbl pinlbl">Satoshi Paradise</text>
     </g>
     <circle class="city" cx="304" cy="110" r="4"/>
     <text x="52" y="150" class="lbl strong">Koh Rong</text>

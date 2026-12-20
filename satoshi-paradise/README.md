@@ -32,17 +32,16 @@ npm run preview   # serve dist/
 
 Any text in the form `[TBC: ...]` shows on the page as a yellow chip, so missing facts are easy to spot. The chips are removed from meta tags automatically. Search for `[TBC` before launch: there should be none left.
 
-Facts still missing from the developer:
+Units, home types, sizes, prices, payment plan, trust ownership, location and distances come from the developer price list of 27 November 2026 and public agency listings. The owner confirmed the project on 20 December 2026. The page marks these figures as subject to confirmation by the developer.
 
-- project type, number of units, floors and completion date
-- residence types, sizes, floor plans and views
-- the price list, deposit and payment plan
-- where the project is on the island and the nearest beach
-- which form of ownership applies (strata title or long-term lease)
-- developer legal name, licence and track record
+Still missing:
+
+- developer name, licence and track record, and whether the first phase (due 15 December 2026) was handed over
+- floor plans, views and B2 bathrooms
+- how long a reservation holds a home, and the monthly management fee
 - sales office address, email, phone and WhatsApp number
-- management fees and any rental programme
-- real photos or renders of the project (the hero is an illustrative 3D scene, and the two photos show the island in general)
+- the domain (`meta.siteUrl`) and the form endpoint
+- real photos or renders of the project (the hero is an illustrative 3D scene, and the two photos show beaches about 9 km away)
 
 ## Prices
 
@@ -67,12 +66,12 @@ The form posts JSON (`name`, `email`, `phone`, `country`, `interest`, `message`,
 
 ## Photos
 
-The Koh Rong photos are CC BY-SA, so each shows its author and licence under it and again in the footer. The credits live in `photos` in `src/content.json`. They are shown uncropped and unedited. If you crop or colour-grade one, add "modified" to its credit and release the edit under the same licence. Do not caption them as the view from the project until its location is confirmed.
+The Koh Rong photos are CC BY-SA, so each shows its author and licence under it and again in the footer. The credits live in `photos` in `src/content.json`. They are shown uncropped and unedited. If you crop or colour-grade one, add "modified" to its credit and release the edit under the same licence. They show Long Beach and Sok San, about 9 km from the project. Never caption them as the view from the project.
 
 ## Copy rules
 
 - No promise of Bitcoin or crypto payment. The FAQ says USD by bank transfer.
-- No rental yield or return figures.
+- No rental yield or return figures. Listings promise a "10% guaranteed return": never repeat it.
 - Ownership text is general information, not legal advice.
 
 ## Search and privacy
