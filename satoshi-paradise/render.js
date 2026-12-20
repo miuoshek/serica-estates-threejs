@@ -208,14 +208,15 @@ function location(c) {
 
 // Schematic map of the coast: not to scale, positions approximate.
 function map() {
-  return `<svg viewBox="0 0 400 320" role="img" aria-label="Schematic map: Koh Rong island south-west of Sihanoukville">
+  return `<svg viewBox="0 0 400 320" role="img" aria-label="Schematic map: Koh Rong island west-north-west of Sihanoukville">
     <path class="land" d="M400 0H170c10 30 40 50 70 62 26 10 40 34 56 58 20 30 52 40 104 44Z"/>
+    <g transform="translate(0 -80)">
     <path class="land" d="M118 96c18-8 34 4 30 22-3 12 10 22 6 38-5 20-22 26-30 44-8 18-26 22-36 10-12-14-2-30-8-46-6-18-4-34 10-48 8-8 16-14 28-20Z"/>
     <path class="land" d="M168 168c10-4 18 4 16 14s-10 22-20 18-8-28 4-32Z"/>
-    <circle class="pin" cx="112" cy="140" r="7"/><circle class="pin-ring" cx="112" cy="140" r="16"/>
-    <circle class="city" cx="262" cy="98" r="4"/>
-    <text x="20" y="104" class="lbl strong">Koh Rong</text>
-    <text x="270" y="92" class="lbl">Sihanoukville</text>
+    </g>
+    <circle class="city" cx="304" cy="110" r="4"/>
+    <text x="52" y="150" class="lbl strong">Koh Rong</text>
+    <text x="388" y="134" class="lbl" text-anchor="end">Sihanoukville</text>
     <text x="40" y="290" class="lbl sea">Gulf of Thailand</text>
     <text x="300" y="30" class="lbl">Cambodia</text>
   </svg>`;
